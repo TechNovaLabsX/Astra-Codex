@@ -1,0 +1,200 @@
+{
+  "targetNew": 200,
+  "verifiedNew": 36,
+  "remaining": 164,
+  "baseline": "Before 14:51 IST request; count does not include prior editor or Git features.",
+  "milestones": [
+    {
+      "id": "offline-toolkit",
+      "verified": "Node tests for all tools; browser preview/apply/undo and stale guard at 390x820, 844x390, 1500x844",
+      "features": [
+        {
+          "id": "trim",
+          "name": "Trim trailing spaces",
+          "category": "Clean"
+        },
+        {
+          "id": "blank",
+          "name": "Remove empty lines",
+          "category": "Clean"
+        },
+        {
+          "id": "collapse",
+          "name": "Collapse blank runs",
+          "category": "Clean"
+        },
+        {
+          "id": "dedupe",
+          "name": "Deduplicate lines",
+          "category": "Clean"
+        },
+        {
+          "id": "spaces",
+          "name": "Tabs to four spaces",
+          "category": "Clean"
+        },
+        {
+          "id": "sort",
+          "name": "Sort lines",
+          "category": "Lines"
+        },
+        {
+          "id": "reverse",
+          "name": "Reverse line order",
+          "category": "Lines"
+        },
+        {
+          "id": "number",
+          "name": "Number lines as text",
+          "category": "Lines"
+        },
+        {
+          "id": "quote",
+          "name": "Quote each line",
+          "category": "Lines"
+        },
+        {
+          "id": "pretty",
+          "name": "Pretty-print JSON",
+          "category": "Data"
+        },
+        {
+          "id": "minify",
+          "name": "Minify JSON",
+          "category": "Data"
+        },
+        {
+          "id": "jsonsort",
+          "name": "Sort JSON keys",
+          "category": "Data"
+        },
+        {
+          "id": "jsoncheck",
+          "name": "Validate JSON",
+          "category": "Data"
+        },
+        {
+          "id": "jsonshape",
+          "name": "Inspect JSON shape",
+          "category": "Data"
+        },
+        {
+          "id": "csv",
+          "name": "JSON array to CSV",
+          "category": "Data"
+        },
+        {
+          "id": "tsv",
+          "name": "TSV table to JSON",
+          "category": "Data"
+        },
+        {
+          "id": "urlenc",
+          "name": "Percent-encode text",
+          "category": "Encode"
+        },
+        {
+          "id": "urldec",
+          "name": "Decode percent escapes",
+          "category": "Encode"
+        },
+        {
+          "id": "base64",
+          "name": "Encode UTF-8 as Base64",
+          "category": "Encode"
+        },
+        {
+          "id": "unbase64",
+          "name": "Decode Base64 to UTF-8",
+          "category": "Encode"
+        },
+        {
+          "id": "escape",
+          "name": "Escape HTML characters",
+          "category": "Encode"
+        },
+        {
+          "id": "unescape",
+          "name": "Decode basic HTML entities",
+          "category": "Encode"
+        },
+        {
+          "id": "stats",
+          "name": "Text statistics",
+          "category": "Inspect"
+        },
+        {
+          "id": "doctor",
+          "name": "Draft Doctor",
+          "category": "Inspect"
+        },
+        {
+          "id": "unicode",
+          "name": "Show Unicode code points",
+          "category": "Inspect"
+        },
+        {
+          "id": "hash",
+          "name": "SHA-256 fingerprint",
+          "category": "Inspect"
+        }
+      ]
+    },
+    {
+      "id": "workspace-lab",
+      "verified": "Workspace Lab browser workflow incl local persistence and no overwrite at 390x820, 844x390, 1500x844; lab-core tests; Android signature only, no phone install",
+      "features": [
+        {
+          "id": "snippet-library",
+          "name": "Reusable snippet library",
+          "category": "Workspace"
+        },
+        {
+          "id": "anchor-bookmarks",
+          "name": "Line bookmarks with anchor relocation",
+          "category": "Workspace"
+        },
+        {
+          "id": "create-checkpoint",
+          "name": "Named draft checkpoints",
+          "category": "Workspace"
+        },
+        {
+          "id": "compare-checkpoint",
+          "name": "Checkpoint change preview",
+          "category": "Workspace"
+        },
+        {
+          "id": "restore-checkpoint",
+          "name": "Undoable checkpoint restore",
+          "category": "Workspace"
+        },
+        {
+          "id": "download-checkpoint",
+          "name": "Checkpoint download",
+          "category": "Workspace"
+        },
+        {
+          "id": "cross-tab-search",
+          "name": "Search and jump across open tabs",
+          "category": "Workspace"
+        },
+        {
+          "id": "cross-tab-compare",
+          "name": "Compare two open tabs",
+          "category": "Workspace"
+        },
+        {
+          "id": "scratchpad",
+          "name": "Persistent private scratchpad",
+          "category": "Workspace"
+        },
+        {
+          "id": "session-archive",
+          "name": "Session archive export and non-destructive import",
+          "category": "Workspace"
+        }
+      ]
+    }
+  ]
+}

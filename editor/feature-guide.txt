@@ -1,0 +1,211 @@
+# Offline Toolkit · 26 சோதிக்கப்பட்ட tools
+Trim trailing spaces | ஒவ்வொரு வரியின் கடைசியில் இருக்கும் தேவையற்ற space, tab-ஐ நீக்கும்.
+Remove empty lines | காலியாகவோ spaces மட்டுமோ உள்ள வரிகளை நீக்கும்.
+Collapse blank runs | தொடர்ந்து வரும் பல காலி வரிகளை ஒரு காலி வரியாகச் சுருக்கும்.
+Deduplicate lines | ஒரே மாதிரியான வரி திரும்ப வந்தால் முதல் வரியை மட்டும் வைத்துக்கொள்ளும்.
+Tabs to spaces | வரியின் தொடக்கத்தில் உள்ள tab ஒவ்வொன்றையும் நான்கு spaces-ஆக மாற்றும்.
+Sort lines | தேர்ந்தெடுத்த வரிகளை எழுத்து வரிசைப்படி அடுக்கும்.
+Reverse line order | எழுத்துகளை மாற்றாமல் வரிகளின் வரிசையை மட்டும் தலைகீழாக்கும்.
+Number lines | தேர்ந்தெடுத்த வரிகளுக்கு உரையாக எண்களைச் சேர்க்கும்.
+Quote each line | ஒவ்வொரு வரிக்கும் Markdown quote குறி சேர்க்கும்.
+Pretty-print JSON | JSON-ஐ indent மற்றும் line breaks சேர்த்துப் படிக்க எளிதாக்கும்.
+Minify JSON | JSON மதிப்புகளை மாற்றாமல் தேவையற்ற spaces, line breaks-ஐ நீக்கும்.
+Sort JSON keys | உள்ளடங்கிய objects உட்பட JSON keys-ஐ எழுத்து வரிசைப்படி அடுக்கும்.
+Validate JSON | JSON வடிவம் சரியா என்று உரையை மாற்றாமல் சோதிக்கும்.
+Inspect JSON shape | JSON array எண்ணிக்கை அல்லது object keys பட்டியலைக் காட்டும்.
+JSON to CSV | JSON objects பட்டியலை spreadsheet-க்கு ஏற்ற CSV உரையாக மாற்றும்.
+TSV to JSON | Tab பிரிப்புள்ள table-ஐ headings அடிப்படையில் JSON objects-ஆக மாற்றும்.
+Percent-encode | Space, தமிழ் எழுத்து போன்றவற்றை URL-ல் பயன்படுத்தக்கூடிய % வடிவமாக மாற்றும்.
+Percent-decode | % வடிவ உரையை மீண்டும் படிக்கக்கூடிய எழுத்துகளாக மாற்றும்.
+Base64 encode | UTF-8 உரையை Base64-ஆக மாற்றும்; இது encryption அல்ல.
+Base64 decode | சரியான Base64-ஐ UTF-8 உரையாக மீட்டெடுக்கும்.
+Escape HTML | <, >, & போன்றவற்றை HTML-ல் உரையாகத் தெரிவதற்கான entities-ஆக மாற்றும்.
+Unescape HTML | ஆதரிக்கப்படும் HTML entities-ஐ எழுத்துகளாக மாற்றும்.
+Text statistics | வரிகள், சொற்கள், Unicode code points, UTF-8 bytes எண்ணிக்கையைக் காட்டும்.
+Draft Doctor | trailing spaces, நீளமான வரிகள், mixed indent, மறைந்த direction குறிகளைக் கண்டுபிடிக்கும்.
+Unicode inspector | காணும் எழுத்துகளின் U+ code point-ஐ காட்டும்.
+SHA‑256 fingerprint | தேர்ந்தெடுத்த உரைக்கான SHA‑256 மதிப்பை device-லேயே கணக்கிடும்.
+# Workspace Lab · 10 சோதிக்கப்பட்ட வசதிகள்
+Snippet library | அடிக்கடி பயன்படுத்தும் code பகுதியை ஒரு பெயரில் வைத்துப் பிற draft-ல் insert செய்யலாம்.
+Anchored bookmarks | ஒரு வரியை bookmark செய்யலாம்; அது நகர்ந்தால் தனித்துவமான அதே வரியைத் தேடிக் காட்டும்.
+Named checkpoints | தற்போதைய draft-ஐ ஒரு பெயரிட்ட snapshot-ஆகச் சேமிக்கும்.
+Checkpoint comparison | சேமித்த snapshot-க்கும் தற்போதைய draft-க்கும் இடையிலான மாறிய பகுதியைக் காட்டும்.
+Undoable checkpoint restore | checkpoint உரையை draft-க்கு மீட்டாலும் Edit → Undo மூலம் திரும்பலாம்.
+Checkpoint download | snapshot-ஐத் தனி text file-ஆக எடுத்துக்கொள்ளலாம்; அசல் file மாறாது.
+Search all open tabs | எல்லா open tabs-லும் தேடி, result அழுத்தினால் அந்த file மற்றும் வரிக்குச் செல்லும்.
+Compare two open tabs | எந்த file-யும் மாற்றாமல் இரண்டு drafts இடையிலான வித்தியாசத்தைக் காட்டும்.
+Private scratchpad | code files-க்கு வெளியே workspace notes-ஐ locally சேமிக்கும்.
+Portable session archive | திறந்த text tabs-ஐ JSON-ஆக export செய்து, பழைய tabs-ஐ மாற்றாமல் புதிய tabs-ல் import செய்யும்.
+# Editing · அடுத்த கட்டம்
+Multiple cursors | ஒரே நேரத்தில் பல இடங்களில் type செய்யும் கர்சர்களை வைக்கலாம்.
+Column selection | பல வரிகளில் ஒரே column பகுதியைச் செவ்வகமாகத் தேர்வு செய்யலாம்.
+Select next occurrence | தேர்ந்தெடுத்த சொல்லின் அடுத்த occurrence-ஐ edit selection-ல் சேர்க்கலாம்.
+Expand selection | சொல்லிலிருந்து expression, block என code அமைப்புக்கு ஏற்ப selection பெரிதாகும்.
+Shrink selection | பெரிதாக்கிய code selection-ஐ முந்தைய படிக்கு குறைக்கும்.
+Surround selection | தேர்ந்தெடுத்த code-ஐ parentheses, quotes அல்லது braces-க்குள் ஒரே செயலால் வைக்கும்.
+Toggle line comments | மொழிக்குரிய line-comment குறியை தேர்ந்தெடுத்த வரிகளில் சேர்க்கவும் அகற்றவும் முடியும்.
+Toggle block comments | ஆதரிக்கப்படும் மொழியில் ஒரு selection-ஐ block comment-ஆக மாற்றும்.
+Duplicate current line | clipboard பயன்படுத்தாமல் தற்போதைய வரியின் நகலை அடுத்த வரியில் சேர்க்கும்.
+Move line up or down | cut/paste இல்லாமல் தேர்ந்தெடுத்த வரிகளை மேலோ கீழோ நகர்த்தும்.
+Smart enter indentation | புதிய வரியைத் தொடங்கும்போது அருகிலுள்ள code block-க்கு ஏற்ப indent செய்யும்.
+Format selected range | முழு file-ஐ மாற்றாமல் தேர்ந்தெடுத்த code பகுதியை மட்டும் format செய்யும்.
+Bracket navigation | ஒரு bracket-லிருந்து அதற்குப் பொருந்தும் மற்ற bracket-க்கு நேரடியாகச் செல்லலாம்.
+Code folding | நீளமான function அல்லது block-ஐ மடக்கி மீண்டும் திறக்கலாம்.
+Manual fold regions | மொழி அடையாளம் காணாத பகுதிக்கும் தனியாக fold boundary அமைக்கலாம்.
+Sticky scope headings | scroll செய்தாலும் தற்போது இருக்கும் class/function பெயரை மேலே காட்டும்.
+Whitespace overlay | space, tab மற்றும் trailing whitespace-ஐ அழிக்காமல் குறிகளாகக் காட்டும்.
+Indent guides | nested code blocks எந்த அளவில் உள்ளன என்று கோடுகளால் காட்டும்.
+Regex find and replace | literal தேடலைத் தாண்டி pattern, capture group வைத்து மாற்றலாம்.
+Replace confirmation list | பெருமளவு மாற்றத்துக்கு முன் ஒவ்வொரு match-ஐயும் பார்த்து எதை மாற்றுவது என்று தேர்வு செய்யலாம்.
+# Files, storage மற்றும் workspace
+Folder workspace | Android folder picker மூலம் தேர்ந்தெடுத்த folder-ன் file tree-ஐத் திறக்கும்.
+Multi-root workspace | ஒரே workspace-ல் பல folder roots வைத்துத் தனித்தனியாக browse செய்யலாம்.
+New folder | அனுமதி தந்த root-க்குள் புதிய folder உருவாக்கலாம்.
+Rename file in folder | தேர்ந்தெடுத்த storage provider அனுமதித்தால் file பெயரை மாற்றலாம்.
+Move file between folders | file-ஐ ஒரு அனுமதிக்கப்பட்ட folder-லிருந்து மற்றொன்றுக்கு நகர்த்தலாம்.
+External edit detector | editor-க்கு வெளியே அசல் file மாறினால் overwrite செய்யும் முன் தெரிவிக்கும்.
+Reopen closed tab | கடைசியாக மூடிய tab-ஐ, கிடைக்கக்கூடிய local draft உடன் மீண்டும் திறக்கும்.
+Pinned tabs | முக்கிய files-ஐ tab strip-ல் தனியாகப் pin செய்யலாம்.
+Named tab groups | editor tabs-ஐ feature அல்லது task பெயரில் பிரித்து வைக்கலாம்.
+Read-only large file mode | சாதாரண editor அளவை மீறும் files-ஐ page-by-page படிக்க முடியும்.
+Binary file inspector | binary file-ஐ hex மற்றும் size view-ல் பார்க்கலாம்; text-ஆக overwrite செய்யாது.
+Encoding picker | ஆதரிக்கும் encodings-ல் file-ஐத் திறந்து மாற்றத்தைப் preview செய்யலாம்.
+Line-ending conversion | Windows CRLF மற்றும் Unix LF இடையே வெளிப்படையாக மாற்றலாம்.
+Recent workspaces | முன்பு திறந்த அனுமதிக்கப்பட்ட workspaces-ஐ விரைவாக மீண்டும் திறக்கலாம்.
+Workspace exclusion rules | cache, build output போன்ற folders-ஐ search மற்றும் index-லிருந்து விலக்கலாம்.
+Filename fuzzy picker | முழுப் பெயரும் தெரியாவிட்டாலும் பொருந்தும் project files-ஐ விரைவாகத் தேர்வு செய்யலாம்.
+Workspace-wide content search | திறக்காத files உட்பட தேர்ந்தெடுத்த folders முழுவதிலும் தேடும்.
+Cross-file replace review | இடம் வாரியாக மாற்றத்தைக் காட்டி, தேர்வு செய்த files-ல் மட்டும் apply செய்யும்.
+Workspace storage report | drafts, cache, snapshots எவ்வளவு இடம் எடுத்துள்ளன என்று தெளிவாகக் காட்டும்.
+Recovery journal | app திடீரென நிறுத்தப்பட்டபோது சேமிக்காத சமீபத்திய edits-ஐ மீட்க முயலும்.
+# Language intelligence
+Grammar-based syntax highlighting | ஒவ்வொரு மொழியின் rules-ஐ வைத்து tokens-க்கு நிறம் கொடுக்கும்.
+Region language detection | HTML-க்குள் CSS அல்லது JavaScript போன்ற embedded code-ஐத் தனியாக அடையாளம் காணும்.
+Completion suggestions | எழுதிக்கொண்டிருக்கும்போது அருகிலுள்ள symbols மற்றும் keywords-ஐச் சுட்டும்.
+Signature help | function call-ல் எந்த argument எழுதுகிறீர்கள் என்று அதன் signature உடன் காட்டும்.
+Hover documentation | தேர்ந்தெடுத்த symbol-க்கு type மற்றும் documentation தெரிந்தால் காட்டும்.
+Go to definition | variable அல்லது function வரையறுக்கப்பட்ட இடத்துக்கு செல்லும்.
+Find references | ஒரு symbol project-ல் பயன்படுத்தப்பட்ட இடங்களைப் பட்டியலிடும்.
+Rename symbol preview | ஒரே பெயருள்ள unrelated text-ஐ மாற்றாமல் symbol-ன் references-ஐ preview செய்யும்.
+Type diagnostics | language service கண்ட type mismatch-ஐ line மற்றும் column உடன் காட்டும்.
+Suggested quick fixes | தெரிந்த diagnostic-க்கு என்ன code மாற்றம் செய்யலாம் என்று காட்டும்.
+Unused import detection | பயன்படுத்தப்படாத import-களை நீக்கக்கூடிய candidates-ஆகச் சுட்டும்.
+Organize imports | ஆதரிக்கும் மொழியில் imports-ஐ formatter rules படி ஒழுங்குபடுத்தும்.
+Inlay hints | inferred type அல்லது parameter பெயரை file text மாற்றாமல் editor-ல் காட்டும்.
+Formatter profiles | workspace-க்கு tab width, quote style போன்ற formatting விதிகள் சேமிக்கலாம்.
+EditorConfig support | project-ல் இருக்கும் .editorconfig விதிகளை edit settings-க்கு பயன்படுத்தும்.
+Symbol search across files | பெயர் மூலம் classes, functions, symbols-ஐ முழு project-ல் தேடும்.
+Call hierarchy | ஒரு function-ஐ அழைக்கும் மற்றும் அது அழைக்கும் functions-ஐத் தனித்தனியாகக் காட்டும்.
+Test symbol discovery | language support இருந்தால் source file-ல் test functions-ஐ அடையாளம் சேர்க்கும்.
+Markdown rendered preview | headings, links, tables உடன் Markdown-ஐ read-only preview-ல் காட்டும்.
+HTML sandbox preview | HTML தோற்றத்தை editor மற்றும் user files-லிருந்து தனியாகக் காட்டும்.
+# Git மற்றும் review
+Open an existing repository | தேர்ந்தெடுத்த Git workspace-ஐ தனி import ஆகத் திறந்து repo நிலையைப் படிக்கும்.
+Initialize selected folder | பயனர் தேர்ந்தெடுத்த project folder-ல் Git தொடங்கலாம்.
+Branch creation | நடப்பு commit-லிருந்து பெயரிட்ட புதிய branch உருவாக்கலாம்.
+Branch switching guard | சேமிக்காத edits இருந்தால் branch மாற்றுவதற்கு முன் நிறுத்தி எச்சரிக்கும்.
+Branch comparison | இரண்டு branches இடையிலுள்ள commits மற்றும் files வேறுபாட்டைக் காட்டும்.
+Tag a commit | காட்டிய commit-க்கு milestone பெயர் சேர்க்கலாம்.
+Stage a hunk | முழு file பதிலாக மாற்றத்தின் தேர்ந்தெடுத்த பகுதியை மட்டும் stage செய்யலாம்.
+Unstage a file | working draft-ஐ வைத்துக்கொண்டு index-லிருந்து file மாற்றத்தை அகற்றலாம்.
+Staged diff preview | அடுத்த commit-ல் உண்மையில் சேரப்போகும் மாற்றங்களை preview செய்யலாம்.
+Commit graph | branch மற்றும் merge history-ஐ வரைபடமாகக் காட்டும்.
+Commit file history | ஒரே file முந்தைய commits-ல் எப்படி மாறியிருக்கிறது என்று காட்டும்.
+Blame annotations | ஒவ்வொரு வரிக்கும் தொடர்புடைய commit எது என்று local history-லிருந்து காட்டும்.
+Merge conflict editor | base, local, incoming என மூன்றையும் பார்த்து தீர்வைத் தேர்வு செய்யலாம்.
+Stash draft changes | commit செய்யாமல் தற்காலிகமாக மாற்றங்களை Git stash-ல் வைத்துக்கொள்ளலாம்.
+Restore a stash | சேமித்த stash-ஐ conflict இருந்தால் காட்டிக்கொண்டு மீண்டும் apply செய்யலாம்.
+Revert a commit | history-ஐ அழிக்காமல் ஒரு commit-ன் மாற்றத்துக்கு எதிரான commit உருவாக்கலாம்.
+Export patch | தேர்ந்தெடுத்த மாற்றத்தை review அல்லது பகிர patch file-ஆக எடுத்துக்கொள்ளலாம்.
+Preview patch import | patch எதை மாற்றும் என்பதை apply செய்வதற்கு முன் காட்டும்.
+Remote setup and fetch | பயனர் ஒப்புதல் கொடுத்த remote-ஐ இணைத்து அதன் updates-ஐ fetch செய்யலாம்.
+Push review | எந்த branch மற்றும் commits remote-க்கு போகும் என்பதை push முன் வெளிப்படையாகக் காட்டும்.
+# Run, debugging மற்றும் test
+Runtime compatibility screen | device-ல் எந்த மொழி versions, runtimes உண்மையில் கிடைக்கின்றன என்று காட்டும்.
+Run saved file | ஆதரிக்கப்படும் runtime-ல் தேர்ந்தெடுத்த saved file-ஐ explicit action மூலம் இயக்கலாம்.
+Run arguments profiles | ஒரே program-க்கு பல argument presets-ஐ பெயரிட்டு சேமிக்கலாம்.
+Execution environment profiles | run-க்கு பயன்படுத்த வேண்டிய working folder மற்றும் non-secret variables-ஐ தேர்வு செய்யலாம்.
+Manual stdin | இயக்கும் program கேட்கும் input-ஐ editor panel-ல் வழங்கலாம்.
+Stop running task | நீண்ட நேரம் ஓடும் program-ஐ நிறுத்தும் control இருக்கும்.
+Time-limit guard | run முன் அமைத்த வரம்பை மீறினால் execution-ஐ நிறுத்தும்.
+Output filtering | run output-ல் error, warning மற்றும் normal lines-ஐ பிரித்துக் காட்டும்.
+Clickable stack traces | ஆதரிக்கும் traceback line-ஐ அழுத்தினால் source file-க்குச் செல்லும்.
+Breakpoint toggle | ஆதரிக்கப்படும் debugger-ல் வரியில் நிறுத்த வேண்டிய breakpoint வைக்கலாம்.
+Step over, into, out | debugger நிற்கும்போது code execution-ஐ ஒரு படியாகக் கட்டுப்படுத்தலாம்.
+Variable inspector | debugger நிற்கும் இடத்திலுள்ள values-ஐப் பார்க்கலாம்.
+Watch expressions | ஆதரிக்கும் debugger-ல் தேர்ந்தெடுத்த expression-ன் மதிப்பைத் தொடர்ந்து பார்க்கலாம்.
+Debug call stack | execution தற்போது எந்த function calls வழியாக வந்தது என்று காட்டும்.
+Run one test | முழுத் test suite பதிலாக தேர்ந்தெடுத்த test ஒன்றை மட்டும் இயக்கலாம்.
+Failed-test rerun | கடைசியாகத் தோல்வியுற்ற tests மட்டும் மீண்டும் ஓடலாம்.
+Test duration view | மெதுவாக ஓடும் tests-ஐ அவற்றின் நேரத்துடன் காட்டும்.
+Coverage overlay | ஆதரிக்கும் test runner கோரும் coverage output-ஐ code lines மேல் காட்டும்.
+Task pipeline | build, lint, test போன்ற tasks-ஐ வரிசையாக அமைக்கலாம்; ஒவ்வொரு கட்டமும் தெரியும்.
+Verified Nova Orbit bridge | Nova Orbit தயாரானால் மட்டுமே, explicit consent-உடன் தேர்ந்தெடுத்த workspace-ஐ terminal-க்கு அனுப்பும்.
+# Android அனுபவம் மற்றும் அணுகல்தன்மை
+Keyboard remapping | external keyboard shortcuts-ஐ பயனர் தமக்கு ஏற்றபடி மாற்றலாம்.
+Shortcut cheat sheet | தற்போதைய device மற்றும் mapping-க்கு பொருந்தும் shortcut பட்டியலைக் காட்டும்.
+Hardware key chord support | இரண்டு தொடர்ச்சியான keyboard combinations-ஐ ஒரே command-க்கு இணைக்கலாம்.
+Custom touch key strip | parentheses, quotes, tab போன்ற அடிக்கடி தேவைப்படும் keys-ஐ தேர்வு செய்யலாம்.
+Adjustable split divider | இரண்டு editor பகுதிகளின் அகலத்தை drag செய்து மாற்றலாம்.
+Move panel to side or bottom | Output போன்ற குழுவைத் தேவைக்கேற்ப கீழோ பக்கத்திலோ வைக்கலாம்.
+Distraction-free focus mode | tabs அல்லது sidebars-ஐ மறைத்து active file-க்கு அதிக இடம் தரும்.
+Readable light theme | வெளிச்சமான சூழலில் வாசிக்கக்கூடிய high-contrast light palette தரும்.
+High-contrast accessibility theme | நிற வேறுபாடு அதிகம் தேவைப்படும்போது text மற்றும் controls தெளிவாகத் தெரியும்.
+Color-independent diff | சிவப்பு/பச்சை மட்டும் நம்பாமல் +/− குறிகளிலும் சேர்த்தல், நீக்கல் தெரியும்.
+Screen-reader symbol navigation | screen reader மூலம் functions, blocks, diagnostics இடையே செல்லலாம்.
+Reduced-motion mode | animation குறைக்கலாம்; operating system விருப்பத்தையும் மதிக்கும்.
+One-handed toolbar | அடிக்கடி பயன்படுத்தும் actions-ஐ thumb எட்டும் இடத்தில் வைக்கலாம்.
+UI scale separate from code size | menus பெரிதாக்கினாலும் code font அளவைத் தனியாக வைத்திருக்கலாம்.
+Named layout presets | Phone, Tablet, External display ஆகியவற்றுக்கு தனி workspace layout சேமிக்கலாம்.
+Split orientation switch | side-by-side அல்லது stacked editors இடையே மாற்றலாம்.
+Tamil workspace UI | முக்கிய menus மற்றும் help messages-க்கு தமிழைத் தேர்வு செய்யலாம்.
+RTL-aware text inspection | bidirectional text-ஐ visual order மற்றும் logical order இரண்டிலும் ஆய்வு செய்யலாம்.
+Accessibility focus map | keyboard focus எந்த control-ல் இருக்கிறது என்பதைத் தெளிவாகக் காட்டும்.
+Android share-to-editor | வேறு app-லிருந்து பகிர்ந்த text-ஐ explicit action மூலம் புதிய draft-ல் திறக்கும்.
+# Extensions, integrations மற்றும் privacy
+Read-only extension catalog | ஆதரிக்கப்படும் extensions, version மற்றும் device requirements-ஐக் காட்டும்.
+Signed extension installation | package signature சரிபார்த்த பிறகே extension நிறுவும்.
+Per-extension permissions | file, network போன்ற அனுமதிகளை extension வாரியாகத் தேர்வு செய்யலாம்.
+Disable extension per workspace | ஒரு project-ல் மட்டும் extension-ஐ நிறுத்தி மற்ற project-களில் வைத்திருக்கலாம்.
+Extension version rollback | புதிய extension version பிரச்சினை என்றால் அனுமதிக்கப்பட்ட பழைய version-க்கு செல்லலாம்.
+Extension crash isolation | extension செயலிழந்தாலும் editor மற்றும் drafts தொடர்ந்து கிடைக்கும்படி பிரிக்கும்.
+Extension resource limits | plug-in அதிக CPU அல்லது memory எடுத்தால் கட்டுப்படுத்தும்.
+Themes as installable packages | theme data மட்டும் உள்ள package-ஐ code execution இல்லாமல் சேர்க்கலாம்.
+Import snippet packs | நம்பகமான file-லிருந்து snippet தொகுப்பை preview செய்து library-ல் சேர்க்கலாம்.
+Formatter extension interface | வரையறுக்கப்பட்ட input/output contract வழியாக formatter plug-in சேர்க்கலாம்.
+Language service adapters | ஆதரிக்கப்படும் local அல்லது opted-in language service-ஐ தனியாக இணைக்கலாம்.
+Offline extension export | compatibility மற்றும் permissions தகவலுடன் நிறுவிய extension பட்டியலை export செய்யலாம்.
+Private GitHub device authorization | பாதுகாப்பான user-driven flow மூலம் opt-in GitHub account இணைப்பு.
+Account disconnect and revoke guidance | வைத்துள்ள session-ஐப் பிரித்து token revoke செய்ய வேண்டிய வழியைக் காட்டும்.
+Remote credential storage | ஆதரிக்கும் Android பாதுகாப்பான storage-ல் credentials-ஐச் சேமிக்கும்.
+Outbound data preview | AI அல்லது remote service-க்கு அனுப்புவதற்கு முன் செல்லும் exact text-ஐக் காட்டும்.
+Per-request AI approval | குறிப்பிட்ட selection-ஐ அனுப்ப பயனர் தனியாக ஏற்றுக்கொள்ள வேண்டும்.
+API usage meter | இணைத்த AI provider வழங்கும் usage தகவலைப் பயனருக்குக் காட்டும்.
+AI diff-only suggestions | AI மாற்றத்தை file-ல் எழுதும் முன் diff-ஆகக் காட்டி மனிதர் ஏற்றுக்கொள்ளலாம்.
+Offline privacy indicator | workspace offline இருக்கிறதா, external connection இயக்கப்பட்டுள்ளதா என்பதைக் காட்டும்.
+# Nova-க்கான தனிப்பட்ட workflow யோசனைகள்
+Before/after teaching view | மாணவர் original code, refactor மற்றும் காரணத்தை ஒரே read-only screen-ல் ஒப்பிடலாம்.
+Tamil code notes overlay | source file-ஐ மாற்றாமல் வரிகளுக்கு தமிழ் விளக்கக் குறிப்புகளை இணைக்கலாம்.
+Explain-your-change cards | code change-க்கு “என்ன, ஏன், எப்படி சோதித்தேன்” என்ற review card எழுதலாம்.
+Submission snapshot | source, setup steps, selected screenshots, verified checks ஆகியவற்றை submission packet-ஆக export செய்யலாம்.
+Runnable example ledger | எந்த examples உண்மையில் ஓடின, எவை இன்னும் சோதிக்கவில்லை என்று பதிவு செய்யலாம்.
+Feature-to-test checklist | project feature ஒன்றைச் சோதனை மற்றும் சான்றுடன் இணைக்கலாம்.
+Code walkthrough mode | தேர்ந்தெடுத்த வரிசையில் files மற்றும் symbols-ஐ presentation போலத் திறக்கலாம்.
+Local project recipe library | மீண்டும் பயன்படுத்தும் project skeleton-களை offline-ஆக வைத்திருக்கலாம்.
+Dependency provenance cards | dependency version, source மற்றும் lock reference ஆகியவற்றை report-ஆகக் காட்டும்.
+Privacy-safe share copy | export முன் review செய்யும்போது தேர்ந்தெடுத்த sensitive lines-ஐ மறைக்கலாம்.
+Sample data switcher | developer உருவாக்கிய fictional datasets இடையே production data தொடாமல் மாறலாம்.
+Data contract sketches | JSON எடுத்துக்காட்டிலிருந்து fields மற்றும் collections-ன் மாதிரி படம் உருவாக்கலாம்.
+Notebook-like code scratch cells | code snippets-ஐ test workspace-ல் cells ஆக ஒழுங்குபடுத்தலாம்.
+Visual learning markers | chapter, exercise அல்லது revision notes-க்கு நிற குறிகள் வைக்கலாம்.
+Assignment rubric view | rubric criteria, implementation location, pending evidence ஆகியவற்றை ஒரே திரையில் பார்க்கலாம்.
+Preview rollback comparison | இரண்டு preview builds-ன் test முடிவுகள் மற்றும் screenshots-ஐ ஒப்பிடலாம்.
+Scope map | ஒரு change தொடர்புடைய files, tests மற்றும் docs-ஐ group-ஆக வைத்திருக்கலாம்.
+Prompt-to-task notes | user எழுதும் prompt-ஐ task checklist-ஆக சேமித்து code ஒன்றும் தானாக இயக்காதது.
+Local evidence index | screenshots, logs மற்றும் checks-ஐ version tags உடன் searchable index-ஆக வைத்திருக்கலாம்.
+Review-only demo mode | பார்ப்பவர்கள் code-ஐப் பார்க்கலாம்; edits மற்றும் run actions disable செய்யப்பட்டிருக்கும்.
+# Release மற்றும் reliability
+Versioned migration preview | app update storage format மாற்றும்போது பழைய drafts எப்படிப் பாதுகாக்கப்படும் என்று காட்டும்.
+Verified download screen | APK version, SHA‑256, signing மற்றும் உண்மையில் சோதித்த platforms தகவலைக் காட்டும்.
+Offline diagnostics export | secrets சேர்க்காமல் app/device compatibility diagnostics-ஐ explicit action மூலம் export செய்யும்.
+Recovery-safe preview channel | stable installation மற்றும் அதன் drafts-ஐத் தொடாமல் preview build-ஐத் தனியாகச் சோதிக்கலாம்.
