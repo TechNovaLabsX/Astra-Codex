@@ -1,0 +1,16 @@
+selection-summary: 3 lines · 45 characters · code unchanged
+selection-footprint: UTF-8: 31 bytes · ASCII: 16 · Non-ASCII: 5
+indentation-inspector: Spaces: 1 · Tabs: 1 · Mixed: 0
+markdown-task-review: Completed: 1 · Open: 2
+css-hex-palette: 2 distinct color(s) · #73cec5, #112233
+long-line-review: Over 100: 1 · Selection lines: 1 (157)
+trailing-whitespace: 2 found · 1, 2
+mixed-line-endings: CRLF: 1 · LF: 1 · CR: 1
+duplicate-lines: 1 found · 3 repeats 1
+merge-markers: 3 found · 1, 3, 5
+json-validity: Valid JSON · object
+json-root-keys: 2 found · "name", "version"
+markdown-headings: 2 found · H1 Introduction, H2 Setup
+css-variable-names: 1 found · --accent
+unicode-invisibles: 1 found · U+200B @ 4
+todo-line-review: 2 found · 1, 2
