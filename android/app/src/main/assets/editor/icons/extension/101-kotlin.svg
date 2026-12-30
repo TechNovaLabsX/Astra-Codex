@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Kotlin Language Navigator</title><svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" x="4" y="4" width="56" height="56">
+  <defs>
+    <linearGradient id="a" x1="500.003" x2="-.097" y1="579.106" y2="1079.206" gradientTransform="translate(15.534 -96.774) scale(.1939)" gradientUnits="userSpaceOnUse">
+      <stop offset=".003" stop-color="#e44857"/>
+      <stop offset=".469" stop-color="#c711e1"/>
+      <stop offset="1" stop-color="#7f52ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#a)" d="M112.484 112.484H15.516V15.516h96.968L64 64Zm0 0"/>
+</svg>
+<svg  xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" x="41" y="40" width="16" height="16"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#87FFC7"/><stop offset="55%" stop-color="#87FFC7"/><stop offset="100%" stop-color="#87FFC7"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v5h5"/></g></svg>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" color="#a6cdf2"><title>Pandas filtering lab</title><svg viewBox="0 0 128 128" x="3" y="3" width="45" height="45"><path fill="#130754" d="M46.236 7.567h13.99v29.047h-13.99Zm0 59.668h13.99V96.28h-13.99Z" /><path fill="#ffca00" d="M46.236 45.092h13.99v13.705h-13.99Z" /><path fill="#130754" d="M23.763 31.446h13.989V128h-13.99ZM68.245 91.2h13.99v29.046h-13.99Zm0-59.72h13.99v29.047h-13.99Z" /><path fill="#e70488" d="M68.245 69.011h13.99v13.705h-13.99Z" /><path fill="#130754" d="M90.248 0h13.99v96.554h-13.99Z" /></svg><rect x="40" y="40" width="23" height="23" fill="#263348" rx="5" stroke="#51667c" /><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" x="43" y="43">
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+</svg></svg>

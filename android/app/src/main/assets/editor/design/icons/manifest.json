@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "file",
+    "label": "File",
+    "category": "01 / Files and workspace",
+    "description": "Open or create a document.",
+    "svg": "icons/svg/file.svg",
+    "png": "icons/png/file.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "folder",
+    "label": "Folder",
+    "category": "01 / Files and workspace",
+    "description": "Represent a project directory.",
+    "svg": "icons/svg/folder.svg",
+    "png": "icons/png/folder.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "open-folder",
+    "label": "Open folder",
+    "category": "01 / Files and workspace",
+    "description": "Choose an existing workspace.",
+    "svg": "icons/svg/open-folder.svg",
+    "png": "icons/png/open-folder.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "new-file",
+    "label": "New file",
+    "category": "01 / Files and workspace",
+    "description": "Create an empty editor file.",
+    "svg": "icons/svg/new-file.svg",
+    "png": "icons/png/new-file.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "new-folder",
+    "label": "New folder",
+    "category": "01 / Files and workspace",
+    "description": "Create a directory.",
+    "svg": "icons/svg/new-folder.svg",
+    "png": "icons/png/new-folder.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "explorer",
+    "label": "Explorer",
+    "category": "01 / Files and workspace",
+    "description": "Show the workspace tree.",
+    "svg": "icons/svg/explorer.svg",
+    "png": "icons/png/explorer.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "save",
+    "label": "Save",
+    "category": "01 / Files and workspace",
+    "description": "Write the current file.",
+    "svg": "icons/svg/save.svg",
+    "png": "icons/png/save.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "save-all",
+    "label": "Save all",
+    "category": "01 / Files and workspace",
+    "description": "Save every modified file.",
+    "svg": "icons/svg/save-all.svg",
+    "png": "icons/png/save-all.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "rename",
+    "label": "Rename",
+    "category": "01 / Files and workspace",
+    "description": "Change a file or folder name.",
+    "svg": "icons/svg/rename.svg",
+    "png": "icons/png/rename.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "trash",
+    "label": "Trash",
+    "category": "01 / Files and workspace",
+    "description": "Delete an item after confirmation.",
+    "svg": "icons/svg/trash.svg",
+    "png": "icons/png/trash.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "search",
+    "label": "Search",
+    "category": "02 / Editing and search",
+    "description": "Find text across the workspace.",
+    "svg": "icons/svg/search.svg",
+    "png": "icons/png/search.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "replace",
+    "label": "Replace",
+    "category": "02 / Editing and search",
+    "description": "Replace matched text.",
+    "svg": "icons/svg/replace.svg",
+    "png": "icons/png/replace.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "copy",
+    "label": "Copy",
+    "category": "02 / Editing and search",
+    "description": "Copy selection to the clipboard.",
+    "svg": "icons/svg/copy.svg",
+    "png": "icons/png/copy.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "cut",
+    "label": "Cut",
+    "category": "02 / Editing and search",
+    "description": "Move selection to the clipboard.",
+    "svg": "icons/svg/cut.svg",
+    "png": "icons/png/cut.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "paste",
+    "label": "Paste",
+    "category": "02 / Editing and search",
+    "description": "Insert clipboard content.",
+    "svg": "icons/svg/paste.svg",
+    "png": "icons/png/paste.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "undo",
+    "label": "Undo",
+    "category": "02 / Editing and search",
+    "description": "Reverse the latest edit.",
+    "svg": "icons/svg/undo.svg",
+    "png": "icons/png/undo.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "redo",
+    "label": "Redo",
+    "category": "02 / Editing and search",
+    "description": "Reapply an undone edit.",
+    "svg": "icons/svg/redo.svg",
+    "png": "icons/png/redo.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "select-all",
+    "label": "Select all",
+    "category": "02 / Editing and search",
+    "description": "Select the entire document.",
+    "svg": "icons/svg/select-all.svg",
+    "png": "icons/png/select-all.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "code",
+    "label": "Code",
+    "category": "02 / Editing and search",
+    "description": "Open source editing tools.",
+    "svg": "icons/svg/code.svg",
+    "png": "icons/png/code.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "format",
+    "label": "Format code",
+    "category": "02 / Editing and search",
+    "description": "Apply formatting rules.",
+    "svg": "icons/svg/format.svg",
+    "png": "icons/png/format.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "home",
+    "label": "Home / dashboard",
+    "category": "03 / Navigation and layout",
+    "description": "Return to the start screen.",
+    "svg": "icons/svg/home.svg",
+    "png": "icons/png/home.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "split-view",
+    "label": "Split view",
+    "category": "03 / Navigation and layout",
+    "description": "Show two editor groups.",
+    "svg": "icons/svg/split-view.svg",
+    "png": "icons/png/split-view.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "tabs",
+    "label": "Tabs",
+    "category": "03 / Navigation and layout",
+    "description": "Manage open editor tabs.",
+    "svg": "icons/svg/tabs.svg",
+    "png": "icons/png/tabs.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "sidebar",
+    "label": "Sidebar",
+    "category": "03 / Navigation and layout",
+    "description": "Toggle the primary sidebar.",
+    "svg": "icons/svg/sidebar.svg",
+    "png": "icons/png/sidebar.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "panel",
+    "label": "Panel",
+    "category": "03 / Navigation and layout",
+    "description": "Toggle the bottom dock.",
+    "svg": "icons/svg/panel.svg",
+    "png": "icons/png/panel.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "fullscreen",
+    "label": "Fullscreen",
+    "category": "03 / Navigation and layout",
+    "description": "Expand the workspace.",
+    "svg": "icons/svg/fullscreen.svg",
+    "png": "icons/png/fullscreen.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "back",
+    "label": "Back",
+    "category": "03 / Navigation and layout",
+    "description": "Navigate to the previous location.",
+    "svg": "icons/svg/back.svg",
+    "png": "icons/png/back.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "forward",
+    "label": "Forward",
+    "category": "03 / Navigation and layout",
+    "description": "Navigate to the next location.",
+    "svg": "icons/svg/forward.svg",
+    "png": "icons/png/forward.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "command-palette",
+    "label": "Command palette",
+    "category": "03 / Navigation and layout",
+    "description": "Search and execute editor commands.",
+    "svg": "icons/svg/command-palette.svg",
+    "png": "icons/png/command-palette.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "preview",
+    "label": "Preview",
+    "category": "03 / Navigation and layout",
+    "description": "Inspect rendered content.",
+    "svg": "icons/svg/preview.svg",
+    "png": "icons/png/preview.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "source-control",
+    "label": "Source control",
+    "category": "04 / Git and source control",
+    "description": "Open Git changes and repositories.",
+    "svg": "icons/svg/source-control.svg",
+    "png": "icons/png/source-control.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "commit",
+    "label": "Commit",
+    "category": "04 / Git and source control",
+    "description": "Record staged changes.",
+    "svg": "icons/svg/commit.svg",
+    "png": "icons/png/commit.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "sync",
+    "label": "Sync / refresh",
+    "category": "04 / Git and source control",
+    "description": "Synchronize or refresh repository state.",
+    "svg": "icons/svg/sync.svg",
+    "png": "icons/png/sync.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "stage",
+    "label": "Stage",
+    "category": "04 / Git and source control",
+    "description": "Add a file to the next commit.",
+    "svg": "icons/svg/stage.svg",
+    "png": "icons/png/stage.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "unstage",
+    "label": "Unstage",
+    "category": "04 / Git and source control",
+    "description": "Remove a file from staging.",
+    "svg": "icons/svg/unstage.svg",
+    "png": "icons/png/unstage.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "pull",
+    "label": "Pull",
+    "category": "04 / Git and source control",
+    "description": "Fetch and integrate upstream changes.",
+    "svg": "icons/svg/pull.svg",
+    "png": "icons/png/pull.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "push",
+    "label": "Push",
+    "category": "04 / Git and source control",
+    "description": "Publish local commits to a remote.",
+    "svg": "icons/svg/push.svg",
+    "png": "icons/png/push.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "merge",
+    "label": "Merge",
+    "category": "04 / Git and source control",
+    "description": "Combine branches.",
+    "svg": "icons/svg/merge.svg",
+    "png": "icons/png/merge.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "diff",
+    "label": "Diff viewer",
+    "category": "04 / Git and source control",
+    "description": "Compare original and changed lines.",
+    "svg": "icons/svg/diff.svg",
+    "png": "icons/png/diff.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "history",
+    "label": "History",
+    "category": "04 / Git and source control",
+    "description": "Browse previous changes.",
+    "svg": "icons/svg/history.svg",
+    "png": "icons/png/history.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "run",
+    "label": "Run",
+    "category": "05 / Run, debug and test",
+    "description": "Start the selected launch target.",
+    "svg": "icons/svg/run.svg",
+    "png": "icons/png/run.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "stop",
+    "label": "Stop",
+    "category": "05 / Run, debug and test",
+    "description": "Stop a running process.",
+    "svg": "icons/svg/stop.svg",
+    "png": "icons/png/stop.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "pause",
+    "label": "Pause",
+    "category": "05 / Run, debug and test",
+    "description": "Pause execution.",
+    "svg": "icons/svg/pause.svg",
+    "png": "icons/png/pause.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "restart",
+    "label": "Restart",
+    "category": "05 / Run, debug and test",
+    "description": "Restart the current run.",
+    "svg": "icons/svg/restart.svg",
+    "png": "icons/png/restart.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "debug",
+    "label": "Debug",
+    "category": "05 / Run, debug and test",
+    "description": "Inspect a program with a debugger.",
+    "svg": "icons/svg/debug.svg",
+    "png": "icons/png/debug.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "breakpoint",
+    "label": "Breakpoint",
+    "category": "05 / Run, debug and test",
+    "description": "Toggle a breakpoint.",
+    "svg": "icons/svg/breakpoint.svg",
+    "png": "icons/png/breakpoint.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "step-over",
+    "label": "Step over",
+    "category": "05 / Run, debug and test",
+    "description": "Execute the next source line.",
+    "svg": "icons/svg/step-over.svg",
+    "png": "icons/png/step-over.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "step-into",
+    "label": "Step into",
+    "category": "05 / Run, debug and test",
+    "description": "Enter the next function call.",
+    "svg": "icons/svg/step-into.svg",
+    "png": "icons/png/step-into.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "step-out",
+    "label": "Step out",
+    "category": "05 / Run, debug and test",
+    "description": "Return from the current function.",
+    "svg": "icons/svg/step-out.svg",
+    "png": "icons/png/step-out.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "test",
+    "label": "Testing",
+    "category": "05 / Run, debug and test",
+    "description": "Open and run test cases.",
+    "svg": "icons/svg/test.svg",
+    "png": "icons/png/test.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "terminal",
+    "label": "Terminal",
+    "category": "06 / Terminal and output",
+    "description": "Open an integrated shell.",
+    "svg": "icons/svg/terminal.svg",
+    "png": "icons/png/terminal.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "new-terminal",
+    "label": "New terminal",
+    "category": "06 / Terminal and output",
+    "description": "Start another terminal session.",
+    "svg": "icons/svg/new-terminal.svg",
+    "png": "icons/png/new-terminal.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "console",
+    "label": "Debug console",
+    "category": "06 / Terminal and output",
+    "description": "Inspect runtime console messages.",
+    "svg": "icons/svg/console.svg",
+    "png": "icons/png/console.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "output",
+    "label": "Output",
+    "category": "06 / Terminal and output",
+    "description": "Read tool and build logs.",
+    "svg": "icons/svg/output.svg",
+    "png": "icons/png/output.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "clear",
+    "label": "Clear output",
+    "category": "06 / Terminal and output",
+    "description": "Clear visible terminal output.",
+    "svg": "icons/svg/clear.svg",
+    "png": "icons/png/clear.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "ports",
+    "label": "Ports",
+    "category": "06 / Terminal and output",
+    "description": "Manage forwarded development ports.",
+    "svg": "icons/svg/ports.svg",
+    "png": "icons/png/ports.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "process",
+    "label": "Processes",
+    "category": "06 / Terminal and output",
+    "description": "Inspect active tasks and processes.",
+    "svg": "icons/svg/process.svg",
+    "png": "icons/png/process.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "build",
+    "label": "Build",
+    "category": "06 / Terminal and output",
+    "description": "Start a configured build task.",
+    "svg": "icons/svg/build.svg",
+    "png": "icons/png/build.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "task",
+    "label": "Tasks",
+    "category": "06 / Terminal and output",
+    "description": "Manage project automation tasks.",
+    "svg": "icons/svg/task.svg",
+    "png": "icons/png/task.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "logs",
+    "label": "Logs",
+    "category": "06 / Terminal and output",
+    "description": "Read recorded application events.",
+    "svg": "icons/svg/logs.svg",
+    "png": "icons/png/logs.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "ai-assistant",
+    "label": "AI assistant",
+    "category": "07 / AI and productivity",
+    "description": "Open the assistant conversation.",
+    "svg": "icons/svg/ai-assistant.svg",
+    "png": "icons/png/ai-assistant.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "ai-agent",
+    "label": "AI agent",
+    "category": "07 / AI and productivity",
+    "description": "Review a proposed multi-step workflow.",
+    "svg": "icons/svg/ai-agent.svg",
+    "png": "icons/png/ai-agent.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "chat",
+    "label": "Chat",
+    "category": "07 / AI and productivity",
+    "description": "Start a discussion or question.",
+    "svg": "icons/svg/chat.svg",
+    "png": "icons/png/chat.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "sparkles",
+    "label": "Generate",
+    "category": "07 / AI and productivity",
+    "description": "Request a suggested code draft.",
+    "svg": "icons/svg/sparkles.svg",
+    "png": "icons/png/sparkles.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "explain",
+    "label": "Explain code",
+    "category": "07 / AI and productivity",
+    "description": "Ask for a plain-language explanation.",
+    "svg": "icons/svg/explain.svg",
+    "png": "icons/png/explain.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "refactor",
+    "label": "Refactor",
+    "category": "07 / AI and productivity",
+    "description": "Preview a structural code improvement.",
+    "svg": "icons/svg/refactor.svg",
+    "png": "icons/png/refactor.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "code-review",
+    "label": "Code review",
+    "category": "07 / AI and productivity",
+    "description": "Inspect proposed code feedback.",
+    "svg": "icons/svg/code-review.svg",
+    "png": "icons/png/code-review.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "lightbulb",
+    "label": "Suggestions",
+    "category": "07 / AI and productivity",
+    "description": "Show available quick fixes.",
+    "svg": "icons/svg/lightbulb.svg",
+    "png": "icons/png/lightbulb.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "bookmark",
+    "label": "Bookmark",
+    "category": "07 / AI and productivity",
+    "description": "Mark a location for later.",
+    "svg": "icons/svg/bookmark.svg",
+    "png": "icons/png/bookmark.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "favorite",
+    "label": "Star / favorite",
+    "category": "07 / AI and productivity",
+    "description": "Mark a frequently used resource.",
+    "svg": "icons/svg/favorite.svg",
+    "png": "icons/png/favorite.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "extensions",
+    "label": "Extensions",
+    "category": "08 / Settings and utilities",
+    "description": "Open the extension manager.",
+    "svg": "icons/svg/extensions.svg",
+    "png": "icons/png/extensions.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "settings",
+    "label": "Settings",
+    "category": "08 / Settings and utilities",
+    "description": "Configure editor preferences.",
+    "svg": "icons/svg/settings.svg",
+    "png": "icons/png/settings.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "profile",
+    "label": "Profile",
+    "category": "08 / Settings and utilities",
+    "description": "Manage user preferences and identity.",
+    "svg": "icons/svg/profile.svg",
+    "png": "icons/png/profile.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "notifications",
+    "label": "Notifications",
+    "category": "08 / Settings and utilities",
+    "description": "Open messages and alerts.",
+    "svg": "icons/svg/notifications.svg",
+    "png": "icons/png/notifications.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "keyboard",
+    "label": "Keyboard shortcuts",
+    "category": "08 / Settings and utilities",
+    "description": "View or change key bindings.",
+    "svg": "icons/svg/keyboard.svg",
+    "png": "icons/png/keyboard.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "theme",
+    "label": "Theme",
+    "category": "08 / Settings and utilities",
+    "description": "Choose the visual theme.",
+    "svg": "icons/svg/theme.svg",
+    "png": "icons/png/theme.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "help",
+    "label": "Help",
+    "category": "08 / Settings and utilities",
+    "description": "Open assistance resources.",
+    "svg": "icons/svg/help.svg",
+    "png": "icons/png/help.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "info",
+    "label": "Information",
+    "category": "08 / Settings and utilities",
+    "description": "Show contextual information.",
+    "svg": "icons/svg/info.svg",
+    "png": "icons/png/info.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "filter",
+    "label": "Filter",
+    "category": "08 / Settings and utilities",
+    "description": "Narrow the displayed items.",
+    "svg": "icons/svg/filter.svg",
+    "png": "icons/png/filter.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "sort",
+    "label": "Sort",
+    "category": "08 / Settings and utilities",
+    "description": "Change item ordering.",
+    "svg": "icons/svg/sort.svg",
+    "png": "icons/png/sort.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "database",
+    "label": "Database",
+    "category": "09 / Data, network and security",
+    "description": "Browse configured data sources.",
+    "svg": "icons/svg/database.svg",
+    "png": "icons/png/database.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "cloud",
+    "label": "Cloud",
+    "category": "09 / Data, network and security",
+    "description": "Open cloud workspace options.",
+    "svg": "icons/svg/cloud.svg",
+    "png": "icons/png/cloud.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "security",
+    "label": "Security",
+    "category": "09 / Data, network and security",
+    "description": "View project security checks.",
+    "svg": "icons/svg/security.svg",
+    "png": "icons/png/security.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "lock",
+    "label": "Lock",
+    "category": "09 / Data, network and security",
+    "description": "Indicate restricted access.",
+    "svg": "icons/svg/lock.svg",
+    "png": "icons/png/lock.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "unlock",
+    "label": "Unlock",
+    "category": "09 / Data, network and security",
+    "description": "Indicate unlocked access.",
+    "svg": "icons/svg/unlock.svg",
+    "png": "icons/png/unlock.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "key",
+    "label": "Key",
+    "category": "09 / Data, network and security",
+    "description": "Manage credential references.",
+    "svg": "icons/svg/key.svg",
+    "png": "icons/png/key.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "network",
+    "label": "Network",
+    "category": "09 / Data, network and security",
+    "description": "View connection configuration.",
+    "svg": "icons/svg/network.svg",
+    "png": "icons/png/network.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "link",
+    "label": "Link",
+    "category": "09 / Data, network and security",
+    "description": "Open or copy a resource link.",
+    "svg": "icons/svg/link.svg",
+    "png": "icons/png/link.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "upload",
+    "label": "Upload",
+    "category": "09 / Data, network and security",
+    "description": "Send a selected file.",
+    "svg": "icons/svg/upload.svg",
+    "png": "icons/png/upload.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "download",
+    "label": "Download",
+    "category": "09 / Data, network and security",
+    "description": "Save a selected remote resource.",
+    "svg": "icons/svg/download.svg",
+    "png": "icons/png/download.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "add",
+    "label": "Add",
+    "category": "10 / System actions and status",
+    "description": "Create or insert an item.",
+    "svg": "icons/svg/add.svg",
+    "png": "icons/png/add.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "remove",
+    "label": "Remove",
+    "category": "10 / System actions and status",
+    "description": "Remove an item from a list.",
+    "svg": "icons/svg/remove.svg",
+    "png": "icons/png/remove.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "close",
+    "label": "Close",
+    "category": "10 / System actions and status",
+    "description": "Close the current view.",
+    "svg": "icons/svg/close.svg",
+    "png": "icons/png/close.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "minimize",
+    "label": "Minimize",
+    "category": "10 / System actions and status",
+    "description": "Minimize the application window.",
+    "svg": "icons/svg/minimize.svg",
+    "png": "icons/png/minimize.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "maximize",
+    "label": "Maximize",
+    "category": "10 / System actions and status",
+    "description": "Maximize the application window.",
+    "svg": "icons/svg/maximize.svg",
+    "png": "icons/png/maximize.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "restore",
+    "label": "Restore",
+    "category": "10 / System actions and status",
+    "description": "Restore a maximized window.",
+    "svg": "icons/svg/restore.svg",
+    "png": "icons/png/restore.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "warning",
+    "label": "Warning",
+    "category": "10 / System actions and status",
+    "description": "Show a non-blocking issue.",
+    "svg": "icons/svg/warning.svg",
+    "png": "icons/png/warning.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "error",
+    "label": "Error",
+    "category": "10 / System actions and status",
+    "description": "Indicate a failed operation.",
+    "svg": "icons/svg/error.svg",
+    "png": "icons/png/error.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "success",
+    "label": "Success",
+    "category": "10 / System actions and status",
+    "description": "Indicate a completed operation.",
+    "svg": "icons/svg/success.svg",
+    "png": "icons/png/success.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "more",
+    "label": "More actions",
+    "category": "10 / System actions and status",
+    "description": "Open contextual commands.",
+    "svg": "icons/svg/more.svg",
+    "png": "icons/png/more.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "python",
+    "label": "Python",
+    "category": "11 / Language and file type marks",
+    "description": "Identify Python files; original type badge.",
+    "svg": "icons/svg/python.svg",
+    "png": "icons/png/python.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "javascript",
+    "label": "JavaScript",
+    "category": "11 / Language and file type marks",
+    "description": "Identify JavaScript files; original type badge.",
+    "svg": "icons/svg/javascript.svg",
+    "png": "icons/png/javascript.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "typescript",
+    "label": "TypeScript",
+    "category": "11 / Language and file type marks",
+    "description": "Identify TypeScript files; original type badge.",
+    "svg": "icons/svg/typescript.svg",
+    "png": "icons/png/typescript.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "html",
+    "label": "HTML",
+    "category": "11 / Language and file type marks",
+    "description": "Identify HTML files; original type badge.",
+    "svg": "icons/svg/html.svg",
+    "png": "icons/png/html.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "css",
+    "label": "CSS",
+    "category": "11 / Language and file type marks",
+    "description": "Identify CSS files; original type badge.",
+    "svg": "icons/svg/css.svg",
+    "png": "icons/png/css.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "json",
+    "label": "JSON",
+    "category": "11 / Language and file type marks",
+    "description": "Identify JSON files; original type badge.",
+    "svg": "icons/svg/json.svg",
+    "png": "icons/png/json.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "markdown",
+    "label": "Markdown",
+    "category": "11 / Language and file type marks",
+    "description": "Identify Markdown files; original type badge.",
+    "svg": "icons/svg/markdown.svg",
+    "png": "icons/png/markdown.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "rust",
+    "label": "Rust",
+    "category": "11 / Language and file type marks",
+    "description": "Identify Rust files; original type badge.",
+    "svg": "icons/svg/rust.svg",
+    "png": "icons/png/rust.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "cpp",
+    "label": "C++",
+    "category": "11 / Language and file type marks",
+    "description": "Identify C++ files; original type badge.",
+    "svg": "icons/svg/cpp.svg",
+    "png": "icons/png/cpp.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "java",
+    "label": "Java",
+    "category": "11 / Language and file type marks",
+    "description": "Identify Java files; original type badge.",
+    "svg": "icons/svg/java.svg",
+    "png": "icons/png/java.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "csharp",
+    "label": "C#",
+    "category": "12 / Additional language and project marks",
+    "description": "Identify C# resources; original type badge.",
+    "svg": "icons/svg/csharp.svg",
+    "png": "icons/png/csharp.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "go",
+    "label": "Go",
+    "category": "12 / Additional language and project marks",
+    "description": "Identify Go resources; original type badge.",
+    "svg": "icons/svg/go.svg",
+    "png": "icons/png/go.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "sql",
+    "label": "SQL",
+    "category": "12 / Additional language and project marks",
+    "description": "Identify SQL resources; original type badge.",
+    "svg": "icons/svg/sql.svg",
+    "png": "icons/png/sql.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "shell",
+    "label": "Shell",
+    "category": "12 / Additional language and project marks",
+    "description": "Identify Shell resources; original type badge.",
+    "svg": "icons/svg/shell.svg",
+    "png": "icons/png/shell.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "yaml",
+    "label": "YAML",
+    "category": "12 / Additional language and project marks",
+    "description": "Identify YAML resources; original type badge.",
+    "svg": "icons/svg/yaml.svg",
+    "png": "icons/png/yaml.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "xml",
+    "label": "XML",
+    "category": "12 / Additional language and project marks",
+    "description": "Identify XML resources; original type badge.",
+    "svg": "icons/svg/xml.svg",
+    "png": "icons/png/xml.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "docker",
+    "label": "Container config",
+    "category": "12 / Additional language and project marks",
+    "description": "Identify Container config resources; original type badge.",
+    "svg": "icons/svg/docker.svg",
+    "png": "icons/png/docker.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "gitignore",
+    "label": "Git ignore",
+    "category": "12 / Additional language and project marks",
+    "description": "Identify Git ignore resources; original type badge.",
+    "svg": "icons/svg/gitignore.svg",
+    "png": "icons/png/gitignore.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "image",
+    "label": "Image file",
+    "category": "12 / Additional language and project marks",
+    "description": "Identify Image file resources; original type badge.",
+    "svg": "icons/svg/image.svg",
+    "png": "icons/png/image.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  },
+  {
+    "id": "archive",
+    "label": "Archive",
+    "category": "12 / Additional language and project marks",
+    "description": "Identify Archive resources; original type badge.",
+    "svg": "icons/svg/archive.svg",
+    "png": "icons/png/archive.png",
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.7
+  }
+]

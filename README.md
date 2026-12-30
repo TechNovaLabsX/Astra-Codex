@@ -4,6 +4,7 @@
 <p align="center">Android-first · Offline development preview · MIT</p>
 <p align="center">
 <a href="https://technovalabsx.github.io/Astra-Codex/"><strong>🌐 Project Website</strong></a> ·
+<a href="https://github.com/TechNovaLabsX/Astra-Codex/tree/main/android"><strong>Android Source</strong></a> ·
 <a href="https://github.com/TechNovaLabsX/Astra-Codex/issues"><strong>Report a bug</strong></a> ·
 <a href="CONTRIBUTING.md"><strong>Contribute</strong></a> ·
 <a href="LICENSE"><strong>MIT License</strong></a>
@@ -43,7 +44,7 @@ The RC5 source and owner-provided debug APK's editor asset hash match. Source te
 
 - [Project website and screenshot gallery](https://technovalabsx.github.io/Astra-Codex/)
 - [Source repository](https://github.com/TechNovaLabsX/Astra-Codex)
-- [Development and build documentation](editor/README.md) (legacy preview; current source guidance will be updated with the RC5 import)
+- [Current Android RC5 source](android/) · [Build and test guide](BUILDING.md) · [Legacy editor preview](editor/README.md)
 - [Release page](https://github.com/TechNovaLabsX/Astra-Codex/releases) — no stable release promised
 - [Contribution guide](CONTRIBUTING.md)
 - [Security reporting](SECURITY.md)

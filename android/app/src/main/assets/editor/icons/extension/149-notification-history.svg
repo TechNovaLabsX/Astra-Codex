@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Notification History</title><svg 
+  xmlns="http://www.w3.org/2000/svg"
+  
+  
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FFC687"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round" x="4" y="4" width="56" height="56">
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M22 8c0-2.3-.8-4.3-2-6" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+  <path d="M4 2C2.8 3.7 2 5.7 2 8" />
+</svg>
+<svg  xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" x="42" y="42" width="15" height="15"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#FFC687"/><stop offset="55%" stop-color="#FFC687"/><stop offset="100%" stop-color="#FFC687"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/><path d="M3 3v5h5"/></g></svg>
+</svg>

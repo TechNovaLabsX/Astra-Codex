@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval';">
+<title>Astra Codex JS Sandbox</title>
+</head>
+<body>
+<script>
+let ran = false;
+window.addEventListener('message', async (ev) => {
+  const d = ev.data;
+  if (ran || !d || d.type !== 'exec' || typeof d.token !== 'string') return;
+  ran = true;
+  const TOKEN = d.token;
+  const send = (type, text, ok = true) => parent.postMessage({ token: TOKEN, type, text, ok }, '*');
+  const fmt = (args) => args.map(a => {
+    if (typeof a === 'string') return a;
+    try { return JSON.stringify(a); } catch { return String(a); }
+  }).join(' ');
+  console.log = (...a) => send('log', fmt(a));
+  console.info = (...a) => send('log', fmt(a));
+  console.warn = (...a) => send('log', '[warn] ' + fmt(a));
+  console.error = (...a) => send('err', fmt(a));
+  window.onerror = (m, s, l) => send('err', String(m) + (l ? ' (line ' + l + ')' : ''));
+  try {
+    const fn = new Function(String(d.code || ''));
+    const r = await fn();
+    if (r !== undefined) send('log', '=> ' + (typeof r === 'string' ? r : JSON.stringify(r)));
+    send('done', '', true);
+  } catch (e) {
+    send('err', (e && e.stack) ? String(e.stack).split('\n').slice(0, 4).join('\n') : String(e));
+    send('done', '', false);
+  }
+});
+</script>
+</body>
+</html>

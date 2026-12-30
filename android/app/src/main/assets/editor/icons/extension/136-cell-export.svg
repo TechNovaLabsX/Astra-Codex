@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Notebook Cell Exporter</title><svg 
+  xmlns="http://www.w3.org/2000/svg"
+  
+  
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FFAD87"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round" x="4" y="4" width="56" height="56">
+  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+</svg>
+<svg  xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" x="42" y="42" width="15" height="15"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#FFAD87"/><stop offset="55%" stop-color="#FFAD87"/><stop offset="100%" stop-color="#FFAD87"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m-5-5 5 5 5-5"/><path d="M4 16v5h16v-5"/></g></svg>
+</svg>

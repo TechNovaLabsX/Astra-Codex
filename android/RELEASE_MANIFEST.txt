@@ -1,0 +1,43 @@
+ASTRA CODEX ANDROID — RELEASE MANIFEST
+Generated: 2026-12-30
+Owner: E Hemanathan (TechNovaLabsX)
+Branch: feat/v1.5-rc2-five-step (branched from feat/v1.5-production-candidate @ 1184c38)
+
+APP IDENTITY
+applicationId:      io.technovalabsx.astracodex.preview
+app_label:          Astra Codex
+versionCode:        9
+versionName:        1.5.0-rc2
+orientation:        sensorLandscape (6) + resizeableActivity=true
+minSdk:             26 (Android 8.0)
+compileSdk:         36 (Android 16)
+targetSdk:          36 (Android 16)
+permissions:        android.permission.INTERNET (optional user-authorized HTTPS AI only)
+                    android.permission.POST_NOTIFICATIONS (optional; API 33+ once on first launch + Settings retry)
+cleartext:          false (usesCleartextTraffic="false")
+allowBackup:        false
+native_libs:        NONE (0 .so files; architecture-independent, 16 KB page-size safe)
+
+SIGNING (DEBUG BUILD — IN-PLACE UPGRADE CONTINUITY)
+signer_dn:          C=US, O=Android, CN=Android Debug
+cert_sha256:        adec58bf8bfcc09a8afd7b329d20eff5fbfb89602fb1030636879e858f750378
+apk_sha256:         511f43ed0ef2cb572c9d064e72a1bbaac8ad74559134f7077c4f1aa684f6b1f3
+apk_size_bytes:     (see AstraCodex-v1.5.0-rc2-SHA256SUMS.txt)
+
+ASSETS & COUNTS
+implemented_ext:    150 opt-in bundled modules (borderless SVG icons + 150 example fixture SVGs)
+planned_roadmap:    350 specs (#151-#500) in catalog-roadmap.json (explicitly labeled PLANNED)
+developer_photo:    developer-photo.png (460x460 RGB PNG, EXIF stripped, owner-approved)
+
+TEST RESULTS
+Node tests:         180/180 PASS (includes rc2-review.test.mjs + v15-rc2-extra.test.mjs)
+JUnit tests:        13/13 PASS
+Android Lint:       0 errors, 18 warnings
+Chromium E2E (v8):  ALL_PASS (0 native dialogs, 0 external reqs, 0 console/page errors)
+Viewports checked:  640x360, 800x360, 915x412, 960x432, 390x844 (all zero horizontal overflow)
+Startup bytecode:   setContentView (79) < applySystemBars (83) < ensureNotificationChannels (87)
+
+HONEST BLOCKERS / OWNER ACTIONS
+- Physical Moto Android QA for updated insets, long-press menu, New File/Folder, Save, minimap, and notification prompt.
+- Google Sign-In (Supabase + Credential Manager) requires owner OAuth client IDs & Supabase project URL.
+- Release AAB / Play Store signing requires owner-controlled keystore and decision on .preview applicationId.

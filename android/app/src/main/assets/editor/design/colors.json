@@ -1,0 +1,18 @@
+{
+  "background": "#090B16",
+  "surface": "#111426",
+  "surface-raised": "#191D32",
+  "border": "#30365B",
+  "primary": "#A78BFA",
+  "secondary": "#60A5FA",
+  "text": "#F2F4FF",
+  "muted": "#A4ADC5",
+  "success": "#50D890",
+  "warning": "#F4C76C",
+  "error": "#FF758B",
+  "info": "#62C6FA",
+  "syntax-keyword": "#E69BFF",
+  "syntax-string": "#A4E49B",
+  "syntax-function": "#79C9FF",
+  "syntax-comment": "#9BA5BC"
+}

@@ -1,0 +1,60 @@
+plugins { id 'com.android.application' }
+
+def keystorePath = System.getenv('ASTRA_KEYSTORE_PATH')
+def hasReleaseSigning = keystorePath != null && !keystorePath.trim().isEmpty() && new File(keystorePath).exists()
+
+android {
+ namespace 'io.technovalabsx.astracodex'
+ compileSdk 36
+
+ defaultConfig {
+  applicationId 'io.technovalabsx.astracodex.preview'
+  minSdk 26
+  targetSdk 36
+  versionCode 12
+  versionName '1.5.0-rc5'
+ }
+
+ signingConfigs {
+  if (hasReleaseSigning) {
+   release {
+    storeFile file(keystorePath)
+    storePassword System.getenv('ASTRA_KEYSTORE_PASSWORD') ?: ''
+    keyAlias System.getenv('ASTRA_KEY_ALIAS') ?: ''
+    keyPassword System.getenv('ASTRA_KEY_PASSWORD') ?: ''
+   }
+  }
+ }
+
+ buildTypes {
+  debug {
+   debuggable true
+  }
+  release {
+   minifyEnabled false
+   shrinkResources false
+   if (hasReleaseSigning) {
+    signingConfig signingConfigs.release
+   }
+  }
+ }
+
+ compileOptions {
+  sourceCompatibility JavaVersion.VERSION_17
+  targetCompatibility JavaVersion.VERSION_17
+ }
+
+ lint {
+  abortOnError false
+  checkReleaseBuilds true
+ }
+
+ testOptions {
+  unitTests.returnDefaultValues = true
+ }
+}
+
+dependencies {
+ testImplementation 'junit:junit:4.13.2'
+ testImplementation 'org.json:json:20240303'
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Regression Sandbox</title><svg 
+  xmlns="http://www.w3.org/2000/svg"
+  
+  
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#87DEFF"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round" x="4" y="4" width="56" height="56">
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="m19 9-5 5-4-4-3 3" />
+</svg>
+<svg  xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" x="42" y="42" width="15" height="15"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#87DEFF"/><stop offset="55%" stop-color="#87DEFF"/><stop offset="100%" stop-color="#87DEFF"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></g></svg>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>Project Dependency Notes</title><svg 
+  xmlns="http://www.w3.org/2000/svg"
+  
+  
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#87C5FF"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round" x="4" y="4" width="56" height="56">
+  <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" />
+  <path d="m7.5 4.27 9 5.15" />
+  <polyline points="3.29 7 12 12 20.71 7" />
+  <line x1="12" x2="12" y1="22" y2="12" />
+  <circle cx="18.5" cy="15.5" r="2.5" />
+  <path d="M20.27 17.27 22 19" />
+</svg>
+<svg  xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" x="42" y="42" width="15" height="15"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#87C5FF"/><stop offset="55%" stop-color="#87C5FF"/><stop offset="100%" stop-color="#87C5FF"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 7V3M2 11v4m20-4v4M9 16h6"/><circle cx="9" cy="11" r="1"/><circle cx="15" cy="11" r="1"/><path d="M2 20h5m10 0h5"/></g></svg>
+</svg>

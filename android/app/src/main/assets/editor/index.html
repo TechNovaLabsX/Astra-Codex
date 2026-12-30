@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
+<title>Astra Codex</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="ide-app.mjs"></script>
+</head>
+<body>
+<!-- TOP TITLE / MENU BAR -->
+<header class="topbar" role="banner">
+  <button id="btn-mobile-menu" class="icon-btn mobile-only" type="button" aria-label="Toggle Explorer" title="Toggle Explorer">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <button id="btn-brand" class="brand-btn" type="button" aria-label="About Astra Codex" title="About Astra Codex">
+    <img src="logo.png" alt="Astra Codex logo" class="brand-logo">
+    <span class="brand-name">Astra Codex</span>
+  </button>
+
+  <nav class="menubar" aria-label="Application menu">
+    <div class="menu-item">
+      <button type="button" class="menu-trigger" data-menu="file">File</button>
+      <div class="menu-dropdown" id="menu-file" hidden>
+        <button type="button" data-cmd="new-file">New File... <kbd>Ctrl+N</kbd></button>
+        <button type="button" data-cmd="new-folder">New Folder...</button>
+        <hr>
+        <button type="button" data-cmd="open-file">Open File... <kbd>Ctrl+O</kbd></button>
+        <button type="button" data-cmd="open-folder">Open Folder...</button>
+        <button type="button" data-cmd="open-sample">Open Sample Workspace</button>
+        <hr>
+        <button type="button" data-cmd="save">Save <kbd>Ctrl+S</kbd></button>
+        <button type="button" data-cmd="save-as">Save As...</button>
+        <button type="button" data-cmd="export-zip">Export Workspace ZIP...</button>
+        <button type="button" data-cmd="import-zip">Import ZIP Archive...</button>
+        <button type="button" data-cmd="toggle-autosave">Toggle Auto Save</button>
+        <hr>
+        <button type="button" data-cmd="rename-file">Rename Active File...</button>
+        <button type="button" data-cmd="delete-file">Delete Active File</button>
+        <button type="button" data-cmd="close-tab">Close Editor</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <button type="button" class="menu-trigger" data-menu="edit">Edit</button>
+      <div class="menu-dropdown" id="menu-edit" hidden>
+        <button type="button" data-cmd="undo">Undo <kbd>Ctrl+Z</kbd></button>
+        <button type="button" data-cmd="redo">Redo <kbd>Ctrl+Y</kbd></button>
+        <hr>
+        <button type="button" data-cmd="format-doc">Format Document <kbd>Alt+Shift+F</kbd></button>
+        <button type="button" data-cmd="toggle-comment">Toggle Comment <kbd>Ctrl+/</kbd></button>
+        <button type="button" data-cmd="find">Find <kbd>Ctrl+F</kbd></button>
+        <button type="button" data-cmd="replace">Replace <kbd>Ctrl+H</kbd></button>
+        <button type="button" data-cmd="suggest">Trigger Suggest <kbd>Ctrl+Space</kbd></button>
+        <hr>
+        <button type="button" data-cmd="open-toolkit">Offline Toolkit (26 Tools)</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <button type="button" class="menu-trigger" data-menu="selection">Selection</button>
+      <div class="menu-dropdown" id="menu-selection" hidden>
+        <button type="button" data-cmd="select-all">Select All <kbd>Ctrl+A</kbd></button>
+        <button type="button" data-cmd="dup-line">Duplicate Line <kbd>Alt+Shift+D</kbd></button>
+        <button type="button" data-cmd="move-line-up">Move Line Up <kbd>Alt+Up</kbd></button>
+        <button type="button" data-cmd="move-line-down">Move Line Down <kbd>Alt+Down</kbd></button>
+        <button type="button" data-cmd="del-line">Delete Line <kbd>Ctrl+Shift+K</kbd></button>
+        <hr>
+        <button type="button" data-cmd="sort-lines">Sort Lines A–Z</button>
+        <button type="button" data-cmd="trim-ws">Trim Trailing Spaces</button>
+        <button type="button" data-cmd="case-upper">UPPERCASE</button>
+        <button type="button" data-cmd="case-lower">lowercase</button>
+        <button type="button" data-cmd="case-title">Title Case</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <button type="button" class="menu-trigger" data-menu="view">View</button>
+      <div class="menu-dropdown" id="menu-view" hidden>
+        <button type="button" data-cmd="palette">Command Palette... <kbd>Ctrl+K</kbd></button>
+        <hr>
+        <button type="button" data-cmd="toggle-sidebar">Toggle Sidebar <kbd>Ctrl+B</kbd></button>
+        <button type="button" data-cmd="toggle-panel">Toggle Bottom Panel <kbd>Ctrl+J</kbd></button>
+        <button type="button" data-cmd="toggle-split">Toggle Split Editor <kbd>Ctrl+\</kbd></button>
+        <button type="button" data-cmd="toggle-ai">Toggle AI Chat</button>
+        <button type="button" data-cmd="toggle-focus">Toggle Focus Mode</button>
+        <hr>
+        <button type="button" data-cmd="cycle-density">Cycle UI Density</button>
+        <button type="button" data-cmd="toggle-wrap">Toggle Word Wrap</button>
+        <button type="button" data-cmd="toggle-minimap">Toggle Minimap</button>
+        <hr>
+        <button type="button" data-cmd="zoom-in">Editor Zoom In <kbd>Ctrl+=</kbd></button>
+        <button type="button" data-cmd="zoom-out">Editor Zoom Out <kbd>Ctrl+-</kbd></button>
+        <button type="button" data-cmd="zoom-reset">Editor Reset Zoom <kbd>Ctrl+0</kbd></button>
+        <button type="button" data-cmd="open-fold">Code Folding Regions...</button>
+        <button type="button" data-cmd="open-studio">Astra Studio (12 Tools)</button>
+        <button type="button" data-cmd="open-welcome">Welcome Page</button>
+        <button type="button" data-cmd="open-lab">Workspace Lab</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <button type="button" class="menu-trigger" data-menu="go">Go</button>
+      <div class="menu-dropdown" id="menu-go" hidden>
+        <button type="button" data-cmd="goto-line">Go to Line... <kbd>Ctrl+G</kbd></button>
+        <button type="button" data-cmd="goto-def">Go to Definition <kbd>F12</kbd></button>
+        <hr>
+        <button type="button" data-cmd="view-explorer">Explorer</button>
+        <button type="button" data-cmd="view-search">Search</button>
+        <button type="button" data-cmd="view-scm">Source Control</button>
+        <button type="button" data-cmd="view-run">Run &amp; Debug</button>
+        <button type="button" data-cmd="view-extensions">Extensions (100)</button>
+        <button type="button" data-cmd="ai-settings">AI Providers</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <button type="button" class="menu-trigger" data-menu="run">Run</button>
+      <div class="menu-dropdown" id="menu-run" hidden>
+        <button type="button" data-cmd="run-file">Run Active File <kbd>Ctrl+Enter</kbd></button>
+        <button type="button" data-cmd="stop-run">Stop Running Task</button>
+        <hr>
+        <button type="button" data-cmd="preview">Open Live Preview</button>
+        <button type="button" data-cmd="run-diagnostics">Run Diagnostics</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <button type="button" class="menu-trigger" data-menu="terminal">Terminal</button>
+      <div class="menu-dropdown" id="menu-terminal" hidden>
+        <button type="button" data-cmd="panel-terminal">Focus Workspace Console</button>
+        <button type="button" data-cmd="panel-output">Focus Output</button>
+        <button type="button" data-cmd="panel-problems">Focus Problems</button>
+        <button type="button" data-cmd="panel-debug">Focus Debug Console</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <button type="button" class="menu-trigger" data-menu="help">Help</button>
+      <div class="menu-dropdown" id="menu-help" hidden>
+        <button type="button" data-cmd="open-welcome">Welcome</button>
+        <button type="button" data-cmd="open-docs">Learn &amp; Runtime Guide</button>
+        <button type="button" data-cmd="open-shortcuts">Keyboard Shortcuts</button>
+        <button type="button" data-cmd="open-icons">Design Icon Catalog (120)</button>
+        <button type="button" data-cmd="open-about">About Astra Codex</button>
+      </div>
+    </div>
+  </nav>
+
+  <button id="btn-command-center" class="command-center" type="button" aria-label="Search or run a command">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span>Search or run a command...</span>
+  </button>
+
+  <div class="layout-controls" aria-label="Layout controls">
+    <button id="btn-run-top" class="icon-btn run-accent" type="button" title="Run active file (Ctrl+Enter)" aria-label="Run active file">
+      <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button id="toggle-sidebar" class="icon-btn is-active" type="button" title="Toggle Primary Sidebar (Ctrl+B)" aria-label="Toggle Primary Sidebar">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+    </button>
+    <button id="toggle-panel" class="icon-btn" type="button" title="Toggle Bottom Panel (Ctrl+J)" aria-label="Toggle Bottom Panel">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18"/></svg>
+    </button>
+    <button id="toggle-split" class="icon-btn" type="button" title="Toggle Split Editor (Ctrl+\)" aria-label="Toggle Split Editor">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>
+    </button>
+    <button id="toggle-ai" class="icon-btn" type="button" title="Toggle AI Chat Panel" aria-label="Toggle AI Chat Panel">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- MAIN WORKBENCH -->
+<div class="workbench" id="workbench">
+  <!-- LEFT ACTIVITY BAR -->
+  <aside class="activity-bar" aria-label="Activity Bar">
+    <div class="activity-group">
+      <button type="button" class="act-btn is-active" data-view="explorer" title="Explorer" aria-label="Explorer">
+        <svg viewBox="0 0 24 24"><path d="M8 7H4v14h12v-4M8 3h8l4 4v10H8zM16 3v5h4"/></svg>
+      </button>
+      <button type="button" class="act-btn" data-view="search" title="Search" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      </button>
+      <button type="button" class="act-btn" data-view="scm" title="Source Control" aria-label="Source Control">
+        <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M8.5 18H12a6 6 0 0 0 6-6v-1.5"/></svg>
+      </button>
+      <button type="button" class="act-btn" data-view="run" title="Run and Debug" aria-label="Run and Debug">
+        <svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/><circle cx="19" cy="18" r="2.2" fill="#4ec9b0" stroke="none"/></svg>
+      </button>
+      <button type="button" class="act-btn" data-view="extensions" title="Extensions" aria-label="Extensions">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="m17.5 3 3.5 3.5-3.5 3.5L14 6.5z"/></svg>
+      </button>
+    </div>
+    <div class="activity-group activity-bottom">
+      <button type="button" class="act-btn" id="btn-rail-account" aria-haspopup="menu" aria-expanded="false" title="Account" aria-label="Account">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.5" r="3"/><path d="M6.5 18.2a6 6 0 0 1 11 0"/></svg>
+      </button>
+      <button type="button" class="act-btn" id="btn-rail-manage" aria-haspopup="menu" aria-expanded="false" title="Manage" aria-label="Manage Astra Codex">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <!-- EXPLORER VIEW -->
+    <section class="side-view" id="view-explorer">
+      <div class="side-header">
+        <span class="side-title">EXPLORER</span>
+        <div class="side-actions">
+          <button type="button" class="mini-btn" id="exp-new-file" title="New File" aria-label="New File">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button type="button" class="mini-btn" id="exp-new-folder" title="New Folder" aria-label="New Folder">
+            <svg viewBox="0 0 24 24"><path d="M3 7v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-7l-2-2H5a2 2 0 0 0-2 2zM12 11v6M9 14h6"/></svg>
+          </button>
+          <button type="button" class="mini-btn" id="exp-refresh" title="Refresh" aria-label="Refresh Explorer">
+            <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6"/></svg>
+          </button>
+          <button type="button" class="mini-btn" id="exp-collapse" title="Collapse All Folders" aria-label="Collapse All Folders">
+            <svg viewBox="0 0 24 24"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg>
+          </button>
+          <button type="button" class="mini-btn" id="exp-more" title="More Actions" aria-label="More Explorer Actions">
+            <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="exp-tree-wrap">
+        <button type="button" class="tree-root" id="tree-root-btn" aria-expanded="true">
+          <span class="chev">▾</span>
+          <span class="folder-dot"></span>
+          <strong id="workspace-name">AstraCodeX</strong>
+          <small id="workspace-mode-badge" class="mode-tag">LOCAL</small>
+        </button>
+        <div id="file-tree" class="file-tree" role="tree"></div>
+      </div>
+      <details class="side-section" open>
+        <summary>OUTLINE <span id="outline-badge" class="count-pill">0</span></summary>
+        <div id="outline-list" class="outline-list"></div>
+      </details>
+    </section>
+
+    <!-- SEARCH VIEW -->
+    <section class="side-view" id="view-search" hidden>
+      <div class="side-header"><span class="side-title">SEARCH</span></div>
+      <div class="side-pad">
+        <input id="ws-search-input" type="search" class="field" placeholder="Search across workspace..." aria-label="Search across workspace">
+        <input id="ws-replace-input" type="text" class="field" placeholder="Replace..." aria-label="Replace text">
+        <div class="row-gap">
+          <label class="check-label"><input type="checkbox" id="ws-search-case"> Match case</label>
+          <label class="check-label"><input type="checkbox" id="ws-search-regex"> Regex</label>
+        </div>
+        <div class="row-gap">
+          <button type="button" class="pill-action primary" id="ws-search-btn">Find</button>
+          <button type="button" class="pill-action" id="ws-replace-all-btn">Replace All</button>
+        </div>
+        <div id="ws-search-meta" class="muted-small">Enter text to search all workspace files.</div>
+        <div id="ws-search-results" class="search-results"></div>
+      </div>
+    </section>
+
+    <!-- SOURCE CONTROL VIEW -->
+    <section class="side-view" id="view-scm" hidden>
+      <div class="side-header">
+        <span class="side-title">SOURCE CONTROL</span>
+        <button type="button" class="mini-btn" id="git-refresh" title="Refresh Git Status" aria-label="Refresh Git Status">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6"/></svg>
+        </button>
+      </div>
+      <div class="side-pad">
+        <div class="info-card">
+          <div class="row-between"><strong>Local Workspace</strong><span class="branch-tag">main</span></div>
+          <small id="git-status-msg" class="muted-small">Local repository only. No GitHub remote.</small>
+        </div>
+        <input id="git-commit-msg" type="text" class="field" placeholder="Commit message" maxlength="160" aria-label="Commit message">
+        <button type="button" class="btn-blue full" id="git-commit-btn">Commit Locally</button>
+        <div class="row-gap">
+          <button type="button" class="pill-action full" id="git-stage-btn">Stage Active File</button>
+          <button type="button" class="pill-action full" id="git-diff-btn">Compare Diff</button>
+        </div>
+        <div class="sub-label">MODIFIED <span id="git-changed-count" class="count-pill">0</span></div>
+        <div id="git-changed-list" class="list-stack"></div>
+        <div class="sub-label">COMMIT HISTORY</div>
+        <div id="git-latest-commit" class="list-stack muted-small">No local commits yet.</div>
+        <div class="info-card">
+          <strong>GitHub Integration (Optional)</strong>
+          <small class="muted-small">Local Git only. Optional INTERNET permission is strictly for user-authorized HTTPS AI calls; remote push/clone is not bundled.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUN & DEBUG VIEW (compact responsive, UI-01) -->
+    <section class="side-view" id="view-run" hidden>
+      <div class="side-header">
+        <span class="side-title">RUN &amp; DEBUG</span>
+        <button type="button" class="mini-btn" id="run-header-new" title="New File" aria-label="New File">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="side-pad run-side-pad">
+        <button type="button" class="btn-blue full" id="run-active-btn">Run active file</button>
+        <div class="row-gap run-btn-row">
+          <button type="button" class="pill-action full" id="stop-active-btn">Stop</button>
+          <button type="button" class="pill-action full" id="preview-active-btn">Preview</button>
+        </div>
+        <label class="field-label">Input (optional)
+          <textarea id="py-stdin" class="field" rows="2" placeholder="Add stdin lines..."></textarea>
+        </label>
+        <div class="row-between run-db-row">
+          <label class="check-label"><input type="checkbox" id="sql-keep-db"> SQLite DB</label>
+          <button type="button" class="pill-action" id="sql-reset-btn">Reset</button>
+        </div>
+        <div class="row-gap run-btn-row">
+          <button type="button" class="pill-action full" id="open-toolkit-btn">Toolkit</button>
+          <button type="button" class="pill-action full" id="open-lab-btn">Lab</button>
+        </div>
+        <button type="button" class="pill-action full" id="open-studio-btn">Astra Studio (12 Tools)</button>
+        <div class="sub-label">RUNTIMES</div>
+        <div class="rt-list">
+          <details class="rt-row">
+            <summary><span class="rt-name">Python</span><span class="rt-ok">MicroPython</span></summary>
+            <p class="rt-detail">v1.24.1 WASM · stdin queue, statistics &amp; csv subsets. Not CPython, pip, NumPy, pandas, or scikit-learn.</p>
+          </details>
+          <details class="rt-row">
+            <summary><span class="rt-name">JavaScript</span><span class="rt-ok">Sandbox</span></summary>
+            <p class="rt-detail">Isolated iframe sandbox · console capture &amp; 5 s execution timeout.</p>
+          </details>
+          <details class="rt-row">
+            <summary><span class="rt-name">TypeScript</span><span class="rt-ok">Bundled</span></summary>
+            <p class="rt-detail">Official Apache-2.0 tsc 5.8.3 compiler + diagnostics + sandboxed JS run.</p>
+          </details>
+          <details class="rt-row">
+            <summary><span class="rt-name">SQLite</span><span class="rt-ok">Bundled</span></summary>
+            <p class="rt-detail">SQLite 3 (sql.js v1.13.0 WASM) · persistent DB option, tables &amp; CSV/JSON export.</p>
+          </details>
+          <details class="rt-row">
+            <summary><span class="rt-name">HTML / CSS</span><span class="rt-ok">Preview</span></summary>
+            <p class="rt-detail">Multi-file offline bundling, responsive viewports &amp; auto-refresh.</p>
+          </details>
+          <details class="rt-row">
+            <summary><span class="rt-name">C/C++/Java/Go</span><span class="rt-off">Editor</span></summary>
+            <p class="rt-detail">Syntax highlighting &amp; static diagnostics only. Native OS compilers are not bundled.</p>
+          </details>
+        </div>
+        <button type="button" class="foot-link rt-more-link" data-cmd="studio-runtimes">View runtime details ›</button>
+      </div>
+    </section>
+
+    <!-- EXTENSIONS VIEW (150 Astra-Native Modules — opt-in catalog) -->
+    <section class="side-view" id="view-extensions" hidden>
+      <div class="side-header">
+        <span class="side-title">EXTENSIONS</span>
+        <div class="side-actions">
+          <button type="button" class="mini-btn" id="ext-validate-btn" title="Validate Custom JSON Manifest" aria-label="Validate JSON Manifest">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button type="button" class="mini-btn" id="ext-icons-btn" title="120 Icon Catalog" aria-label="Open Icon Catalog">
+            <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="side-pad ext-side-pad">
+        <input id="ext-search" type="search" class="field" placeholder="Search 227 extensions..." aria-label="Search extensions">
+        <div class="ext-filter-row">
+          <select id="ext-category" class="field" aria-label="Extension category">
+            <option value="All">All Groups</option>
+          </select>
+          <select id="ext-filter" class="field" aria-label="Extension status filter">
+            <option value="all">All</option>
+            <option value="available">Available</option>
+            <option value="installed">Installed</option>
+            <option value="enabled">Enabled</option>
+            <option value="disabled">Disabled</option>
+            <option value="recommended">Recommended</option>
+            <option value="special">Diag / Req</option>
+          </select>
+        </div>
+        <div class="row-between ext-stats-row"><div id="ext-stats" class="muted-small ext-stats-line">227 avail · 0 inst</div><button type="button" class="foot-link" id="ext-roadmap-btn" title="View 113 curated dev / 350 planned specs">Roadmap</button></div>
+        <div class="ext-sections-scroll">
+          <details class="ext-group" id="ext-group-rec" open hidden>
+            <summary class="ext-group-head"><span id="ext-rec-title">RECOMMENDED</span><span id="ext-rec-count" class="count-pill">0</span></summary>
+            <div id="ext-rec-list" class="ext-list-compact"></div>
+          </details>
+          <details class="ext-group" id="ext-group-available" open>
+            <summary class="ext-group-head"><span>AVAILABLE</span><span id="ext-avail-count" class="count-pill">227</span></summary>
+            <div id="ext-available-list" class="ext-list-compact"></div>
+          </details>
+          <details class="ext-group" id="ext-group-installed" open>
+            <summary class="ext-group-head"><span>INSTALLED</span><span id="ext-inst-count" class="count-pill">0</span></summary>
+            <div id="ext-installed-list" class="ext-list-compact"></div>
+          </details>
+          <div id="ext-custom-list" class="ext-list-compact"></div>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <div class="resizer resizer-v" id="resizer-left" role="separator" aria-orientation="vertical" aria-label="Resize Explorer sidebar"></div>
+
+  <!-- CENTER WORKSPACE -->
+  <main class="center-pane" id="center-pane">
+    <!-- TAB BAR -->
+    <div class="tabbar" role="tablist" aria-label="Open editors">
+      <div id="tabs-list" class="tabs-scroll"></div>
+      <div class="tabbar-actions">
+        <button type="button" class="mini-btn" id="tab-run-btn" title="Run Active File" aria-label="Run Active File">
+          <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#4ec9b0" stroke="none"/></svg>
+        </button>
+        <button type="button" class="mini-btn" id="tab-new-btn" title="New File" aria-label="New File">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- BREADCRUMB & FIND BAR -->
+    <div class="breadcrumbs" id="breadcrumbs" hidden>
+      <span id="crumb-path">AstraCodeX</span>
+      <div class="crumb-tools">
+        <button type="button" class="crumb-btn" id="crumb-save" title="Save (Ctrl+S)">Save</button>
+        <button type="button" class="crumb-btn" id="crumb-format" title="Format Document (Alt+Shift+F)">Format</button>
+        <button type="button" class="crumb-btn" id="crumb-preview" title="Preview">Preview</button>
+        <button type="button" class="crumb-btn" id="crumb-find" title="Find/Replace">Find</button>
+        <button type="button" class="crumb-btn" id="crumb-suggest" title="Code Suggestions">Suggest</button>
+      </div>
+    </div>
+    <div class="findbar" id="findbar" hidden>
+      <input id="find-input" type="search" class="field" placeholder="Find..." aria-label="Find text">
+      <input id="replace-input" type="text" class="field" placeholder="Replace..." aria-label="Replace text">
+      <label class="check-label"><input type="checkbox" id="find-case">Aa</label>
+      <label class="check-label"><input type="checkbox" id="find-regex">.*</label>
+      <span id="find-count" class="muted-small">0</span>
+      <button type="button" class="mini-btn" id="find-prev" title="Previous match">↑</button>
+      <button type="button" class="mini-btn" id="find-next" title="Next match">↓</button>
+      <button type="button" class="pill-action" id="find-replace-one">Replace</button>
+      <button type="button" class="pill-action" id="find-replace-all">All</button>
+      <button type="button" class="mini-btn" id="find-close" title="Close Find">×</button>
+    </div>
+
+    <!-- EDITOR AREA (WELCOME OR CODE EDITOR) -->
+    <div class="editor-stage" id="editor-stage">
+      <!-- WELCOME SCREEN (compact, blue file actions, UI-05/UI-09) -->
+      <section class="welcome-screen welcome-clean" id="welcome-screen" aria-label="Welcome">
+        <div class="welcome-inner">
+          <div class="welcome-head">
+            <img src="logo.png" alt="Astra Codex logo" class="welcome-logo">
+            <div class="welcome-hero">
+              <h1>Astra Codex</h1>
+              <p class="welcome-sub">Your offline coding workspace</p>
+            </div>
+          </div>
+          <div class="welcome-grid-2">
+            <div class="welcome-col">
+              <h2>Start</h2>
+              <button type="button" class="start-link" data-cmd="new-file">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>New File</span>
+              </button>
+              <button type="button" class="start-link" data-cmd="open-file">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg><span>Open File</span>
+              </button>
+              <button type="button" class="start-link" data-cmd="open-folder">
+                <svg viewBox="0 0 24 24"><path d="M3 7v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-7l-2-2H5a2 2 0 0 0-2 2z" fill="currentColor" stroke="none"/></svg><span>Open Folder</span>
+              </button>
+            </div>
+            <div class="welcome-col">
+              <h2>Recent Workspaces</h2>
+              <div id="recent-list" class="recent-list">
+                <p class="muted-small">No recent workspaces yet.</p>
+              </div>
+            </div>
+          </div>
+          <div class="welcome-quick-foot">
+            <button type="button" class="foot-link" data-cmd="open-sample">Sample Project</button>
+            <span>·</span>
+            <button type="button" class="foot-link" data-cmd="import-zip">Import ZIP</button>
+            <span>·</span>
+            <button type="button" class="foot-link" data-cmd="open-studio">Astra Studio</button>
+            <span>·</span>
+            <button type="button" class="foot-link" data-cmd="open-docs">Runtime Guide</button>
+            <span>·</span>
+            <button type="button" class="foot-link" data-cmd="open-shortcuts">Shortcuts</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMPTY EDITOR SCREEN (shown when Welcome is explicitly closed with no open files, UI-05) -->
+      <section class="empty-editor-screen" id="empty-editor-screen" aria-label="No editor open" hidden>
+        <div class="empty-editor-inner">
+          <h2>No editor open</h2>
+          <p class="muted-small">Choose a file or start a new one.</p>
+          <div class="row-gap empty-editor-actions">
+            <button type="button" class="btn-blue" data-cmd="new-file">New File</button>
+            <button type="button" class="pill-action" data-cmd="open-file">Open File</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CENTER SETTINGS TAB (__settings__, matches 07-center-settings.png) -->
+      <section class="center-screen" id="center-settings-screen" aria-label="Settings" hidden>
+        <div class="center-settings-inner">
+          <div class="center-settings-head">
+            <h1>Settings</h1>
+            <input id="center-settings-search" type="search" class="field center-settings-search" placeholder="Search settings" aria-label="Search settings">
+          </div>
+          <div class="center-settings-grid">
+            <nav class="settings-nav" aria-label="Settings categories">
+              <button type="button" class="settings-nav-btn is-active" data-set-nav="editor">Editor</button>
+              <button type="button" class="settings-nav-btn" data-set-nav="workbench">Workbench</button>
+              <button type="button" class="settings-nav-btn" data-set-nav="terminal">Terminal</button>
+              <button type="button" class="settings-nav-btn" data-set-nav="files">Files</button>
+              <button type="button" class="settings-nav-btn" data-set-nav="extensions">Extensions</button>
+              <button type="button" class="settings-nav-btn" data-set-nav="accounts">Accounts</button>
+              <button type="button" class="settings-nav-btn" data-set-nav="ai">AI Providers</button>
+              <button type="button" class="settings-nav-btn" data-set-nav="notifications">Notifications</button>
+              <button type="button" class="settings-nav-btn" data-set-nav="accessibility">Accessibility</button>
+              <button type="button" class="settings-nav-btn" data-set-nav="about-me">About Me</button>
+            </nav>
+            <div class="settings-pane" id="settings-pane">
+              <div class="settings-group" data-settings-section="editor">
+                <h2>Editor</h2>
+                <label class="field-label">Font Size (px)
+                  <select id="set-fontsize" class="field set-narrow">
+                    <option value="11">11 px</option>
+                    <option value="12" selected>12 px</option>
+                    <option value="12.5">12.5 px</option>
+                    <option value="13">13 px</option>
+                    <option value="14">14 px</option>
+                    <option value="15">15 px</option>
+                    <option value="16">16 px</option>
+                    <option value="18">18 px</option>
+                  </select>
+                </label>
+                <label class="field-label">Tab Size
+                  <select id="set-tabsize" class="field set-narrow">
+                    <option value="2">2 spaces</option>
+                    <option value="4" selected>4 spaces</option>
+                  </select>
+                </label>
+                <label class="toggle-row set-narrow"><span>Word Wrap</span><input type="checkbox" id="set-wrap" checked></label>
+                <label class="toggle-row set-narrow"><span>Line Numbers</span><input type="checkbox" id="set-linenums" checked></label>
+                <label class="toggle-row set-narrow"><span>Minimap</span><input type="checkbox" id="set-minimap"></label>
+                <label class="toggle-row set-narrow"><span>Auto-Close Brackets</span><input type="checkbox" id="set-brackets" checked></label>
+              </div>
+
+              <div class="settings-group" data-settings-section="workbench" hidden>
+                <h2>Workbench</h2>
+                <label class="field-label">UI Density
+                  <select id="set-density" class="field set-narrow">
+                    <option value="ultra">Ultra-Compact</option>
+                    <option value="compact" selected>Compact (Desktop)</option>
+                    <option value="comfortable">Comfortable</option>
+                  </select>
+                </label>
+                <label class="field-label">UI Zoom
+                  <select id="set-zoom" class="field set-narrow">
+                    <option value="0.8">80%</option>
+                    <option value="0.9">90%</option>
+                    <option value="1" selected>100% (Default)</option>
+                    <option value="1.1">110%</option>
+                    <option value="1.2">120%</option>
+                  </select>
+                </label>
+                <div class="info-card set-narrow">
+                  <strong>Color Theme</strong>
+                  <small>Astra Dark (#1E1E1E editor, #181818 sidebar, #007ACC accent). Toggle High Contrast borders under Accessibility.</small>
+                </div>
+                <div class="row-gap set-narrow">
+                  <button type="button" class="pill-action" id="set-focus-btn">Toggle Focus Mode</button>
+                  <button type="button" class="pill-action" data-cmd="open-shortcuts">Keyboard Shortcuts</button>
+                </div>
+              </div>
+
+              <div class="settings-group" data-settings-section="terminal" hidden>
+                <h2>Terminal &amp; Runtimes</h2>
+                <div class="info-card">
+                  <strong>Workspace Console (Offline)</strong>
+                  <small>Runs real MicroPython v1.24.1 WASM, TypeScript 5.8.3 (tsc), SQLite 3 (sql.js v1.13.0), isolated JS Sandbox, and safe ZIP/Git commands. Native OS PTY shell and C/C++/Java/Kotlin/R/Rust/Go compilers are not bundled in this APK.</small>
+                </div>
+                <div class="row-gap">
+                  <button type="button" class="btn-blue" data-cmd="panel-terminal">Open Workspace Console</button>
+                  <button type="button" class="pill-action" data-cmd="studio-runtimes">Runtime Center</button>
+                </div>
+              </div>
+
+              <div class="settings-group" data-settings-section="files" hidden>
+                <h2>Files &amp; Persistent Workspace</h2>
+                <label class="toggle-row set-narrow"><span>Auto Save Drafts</span><input type="checkbox" id="set-autosave" checked></label>
+                <div class="info-card">
+                  <strong>Android SAF Folder Persistence</strong>
+                  <small id="set-saf-status">No persistent SAF folder linked yet. Tap Open Folder to grant read/write access once — Astra Codex reopens it automatically on restart.</small>
+                </div>
+                <div class="row-gap">
+                  <button type="button" class="btn-blue" data-cmd="open-folder">Open Folder (SAF)</button>
+                  <button type="button" class="pill-action" data-cmd="export-zip">Export ZIP</button>
+                  <button type="button" class="pill-action" data-cmd="import-zip">Import ZIP</button>
+                  <button type="button" class="pill-action" id="set-saf-forget">Forget Saved Folder</button>
+                </div>
+              </div>
+
+              <div class="settings-group" data-settings-section="extensions" hidden>
+                <h2>Extensions</h2>
+                <div class="info-card">
+                  <strong>Opt-In Astra-Native Catalog (100 Modules)</strong>
+                  <small id="set-ext-summary">Fresh installs start with 100 available and 0 installed. Built-in MicroPython, TypeScript 5.8, SQLite 3, JS Sandbox, Live Preview, and Local Git stay ready out of the box.</small>
+                </div>
+                <div class="row-gap">
+                  <button type="button" class="btn-blue" data-cmd="view-extensions">Browse Extensions</button>
+                  <button type="button" class="pill-action" data-cmd="open-icons">120 Icon Catalog</button>
+                </div>
+              </div>
+
+              <div class="settings-group" data-settings-section="accounts" hidden>
+                <h2>Accounts &amp; Offline Profile</h2>
+                <div class="info-card">
+                  <div class="row-gap">
+                    <img src="logo.png" alt="Astra Codex" class="acct-logo">
+                    <div><strong>Offline Profile</strong><small class="muted-small">No login required for local coding</small></div>
+                  </div>
+                </div>
+                <label class="field-label set-narrow">Local Git Author Name<input id="acct-name" type="text" class="field" placeholder="Developer"></label>
+                <label class="field-label set-narrow">Local Git Author Email<input id="acct-email" type="email" class="field" placeholder="dev@local.invalid"></label>
+                <div class="row-gap">
+                  <button type="button" class="btn-blue" id="acct-save">Save Local Profile</button>
+                  <button type="button" class="pill-action" id="acct-open-ai-settings">AI Providers</button>
+                </div>
+                <div class="info-card">
+                  <div class="row-between"><strong>Google Sign-In</strong><span class="rt-off">Not Configured</span></div>
+                  <small>Google sign-in requires OAuth setup. Offline editing and Local Git do not require an account.</small>
+                </div>
+                <div class="info-card">
+                  <div class="row-between"><strong>External AI Status</strong><span id="acct-ai-badge" class="rt-off">Not connected</span></div>
+                  <small>INTERNET permission is used ONLY when you tap Test Connection or approve an AI prompt. Offline editing works with zero network traffic.</small>
+                </div>
+              </div>
+
+              <div class="settings-group" data-settings-section="ai" hidden>
+                <div class="ai-set-section center-ai-section" id="settings-ai-section">
+                  <div class="row-between set-narrow">
+                    <h2>AI Providers</h2>
+                    <span id="ai-set-status" class="rt-off">Not connected</span>
+                  </div>
+                  <label class="field-label set-narrow">Provider
+                    <select id="ai-set-provider" class="field">
+                      <option value="gemini">Google Gemini (x-goog-api-key)</option>
+                      <option value="openai">OpenAI (Chat / Responses)</option>
+                      <option value="compatible">OpenAI-Compatible (HTTPS)</option>
+                    </select>
+                  </label>
+                  <label class="field-label set-narrow">HTTPS Endpoint
+                    <input id="ai-set-endpoint" type="url" class="field" placeholder="https://generativelanguage.googleapis.com/v1beta" spellcheck="false">
+                  </label>
+                  <label class="field-label set-narrow">Model ID
+                    <input id="ai-set-model" type="text" list="ai-model-list" class="field" placeholder="gemini-2.5-flash" spellcheck="false">
+                    <datalist id="ai-model-list">
+                      <option value="gemini-2.5-flash"></option>
+                      <option value="gemini-2.5-pro"></option>
+                      <option value="gemini-4-hydrogen"></option>
+                      <option value="gpt-6.2-sol"></option>
+                      <option value="gpt-6.3-astra"></option>
+                      <option value="gpt-4.1-mini"></option>
+                    </datalist>
+                  </label>
+                  <label class="field-label set-narrow">API Key (encrypted)
+                    <input id="ai-set-key" type="password" class="field" autocomplete="off" placeholder="Paste your API key...">
+                  </label>
+                  <div id="ai-set-key-hint" class="muted-small">No key stored.</div>
+                  <div class="row-gap">
+                    <button type="button" class="btn-blue" id="ai-set-save">Save</button>
+                    <button type="button" class="pill-action" id="ai-set-test">Test</button>
+                    <button type="button" class="pill-action" id="ai-set-clear">Disconnect</button>
+                  </div>
+                  <div id="ai-set-msg" class="muted-small">Not connected · offline editing remains available. HTTPS only; keys are encrypted via Android Keystore and never logged.</div>
+                </div>
+              </div>
+
+              <div class="settings-group" data-settings-section="notifications" hidden>
+                <h2>Notifications &amp; permissions</h2>
+                <div class="notif-pref-list">
+                  <label class="toggle-row notif-row"><span>In-app messages</span><input type="checkbox" id="notif-inapp" checked></label>
+                  <label class="toggle-row notif-row"><span>Welcome back toast</span><input type="checkbox" id="notif-welcome" checked></label>
+                  <div class="row-between notif-row">
+                    <span>Android notifications</span>
+                    <span id="notif-os-status" class="muted-small">Checking...</span>
+                  </div>
+                  <label class="toggle-row notif-row"><span>AI task completion</span><input type="checkbox" id="notif-ai" checked></label>
+                  <label class="toggle-row notif-row"><span>Run &amp; build results</span><input type="checkbox" id="notif-runtime" checked></label>
+                  <label class="toggle-row notif-row"><span>Extension events</span><input type="checkbox" id="notif-ext" checked></label>
+                  <label class="toggle-row notif-row"><span>Workspace updates (in-app)</span><input type="checkbox" id="notif-workspace" checked></label>
+                  <div class="row-between notif-row">
+                    <span>Storage folder access</span>
+                    <span id="notif-saf-status" class="muted-small">Select folder once</span>
+                  </div>
+                </div>
+                <p class="muted-small">System notifications are optional and ask for permission only when you click Enable notifications. Denied permission keeps in-app messages working without nagging. Raw code, paths, and API keys are never sent to lock-screen notifications.</p>
+                <div class="row-gap">
+                  <button type="button" class="btn-blue" id="notif-enable-btn">Enable notifications</button>
+                  <button type="button" class="pill-action" id="notif-history-btn">Notification history</button>
+                  <button type="button" class="pill-action" id="notif-os-settings-btn" hidden>App settings</button>
+                </div>
+              </div>
+
+              <div class="settings-group" data-settings-section="accessibility" hidden>
+                <h2>Accessibility &amp; Help</h2>
+                <label class="toggle-row set-narrow"><span>High Contrast Borders</span><input type="checkbox" id="set-contrast"></label>
+                <div class="info-card">
+                  <strong>Compact Density &amp; Touch Usability</strong>
+                  <small>Use UI Zoom (80%–120%) under Workbench to tune readability on phone landscape screens. All controls retain keyboard focus outlines and ARIA labels.</small>
+                </div>
+                <div class="row-gap">
+                  <button type="button" class="pill-action" id="set-docs-btn">Learn &amp; Runtime Docs</button>
+                  <button type="button" class="pill-action" data-cmd="open-shortcuts">Keyboard Shortcuts</button>
+                </div>
+              </div>
+
+              <div class="settings-group" data-settings-section="about-me" hidden>
+                <h2>About Me</h2>
+                <div class="about-me-hero">
+                  <img class="about-photo" src="developer-photo.png" alt="E Hemanathan — Developer">
+                  <div class="about-me-meta">
+                    <span class="about-role">Developer</span>
+                    <strong id="about-dev-name" class="about-name">E Hemanathan</strong>
+                    <p id="about-dev-bio" class="about-bio">B.Sc. Computer Science · Software Developer · Cybersecurity Researcher</p>
+                  </div>
+                </div>
+                <hr class="about-divider">
+                <div class="about-app-block">
+                  <strong>Astra Codex</strong>
+                  <p class="muted-small">Version 1.5.0-rc4 (versionCode 11) · Original offline-first Android coding IDE</p>
+                  <div class="row-gap about-links">
+                    <button type="button" class="foot-link about-link" data-cmd="open-about">Version &amp; build info</button>
+                    <span>·</span>
+                    <button type="button" class="foot-link about-link" data-cmd="open-docs">License notices</button>
+                    <span>·</span>
+                    <button type="button" class="foot-link about-link" data-cmd="open-about">Privacy</button>
+                  </div>
+                  <p class="muted-small">Developer photograph from the owner-approved TechNovaLabsX profile.</p>
+                </div>
+                <details class="rt-row set-narrow">
+                  <summary><span class="rt-name">Edit local developer bio</span><span class="muted-small">Optional</span></summary>
+                  <div class="about-edit-pad">
+                    <label class="field-label">Display Name<input id="about-edit-name" type="text" class="field" maxlength="80"></label>
+                    <label class="field-label">Bio<input id="about-edit-bio" type="text" class="field" maxlength="160"></label>
+                    <button type="button" class="pill-action" id="about-edit-save">Save Bio</button>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CENTER EXTENSION DETAIL TAB (__ext__:<id>, matches 04/05 previews) -->
+      <section class="center-screen" id="center-ext-detail" aria-label="Extension Details" hidden>
+        <div id="center-ext-detail-inner" class="center-ext-inner"></div>
+      </section>
+
+      <!-- SPLIT CONTAINER (primary + optional secondary pane) -->
+      <div id="lang-rec-banner" class="lang-rec-banner" role="status" aria-live="polite" hidden></div>
+      <div class="editor-split" id="editor-split" hidden>
+        <div class="code-pane" id="primary-code-pane">
+          <div class="gutter" id="line-gutter" aria-hidden="true"></div>
+          <div class="code-scroll-layer">
+            <pre class="code-highlight" id="code-highlight" aria-hidden="true"></pre>
+            <textarea id="code-input" class="code-input" aria-label="Code editor" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+          </div>
+          <div class="minimap" id="code-minimap" aria-hidden="true" hidden></div>
+          <div class="suggest-popup" id="suggest-popup" role="listbox" hidden></div>
+        </div>
+        <div class="resizer resizer-v split-resizer" id="resizer-split" hidden></div>
+        <div class="code-pane split-pane" id="secondary-code-pane" hidden>
+          <div class="split-header">
+            <select id="split-mode" class="split-select" aria-label="Split pane view">
+              <option value="diff">Diff vs Baseline</option>
+            </select>
+            <span id="split-title" hidden>Split Comparison</span>
+            <button type="button" class="mini-btn" id="split-close" title="Close Split">×</button>
+          </div>
+          <pre id="split-content" class="split-content"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE KEYBOARD QUICK BAR (portrait only, customizable via Astra Studio → Quick Keys) -->
+    <div class="mobile-keybar" id="mobile-keybar" aria-label="Code keyboard helpers">
+      <button type="button" data-insert="    ">Tab</button>
+      <button type="button" data-insert="{}">{ }</button>
+      <button type="button" data-insert="()">( )</button>
+      <button type="button" data-insert="[]">[ ]</button>
+      <button type="button" data-insert=":">:</button>
+      <button type="button" data-cmd="toggle-comment">//</button>
+      <button type="button" data-cmd="suggest">Suggest</button>
+      <button type="button" data-cmd="format-doc">Fmt</button>
+      <button type="button" data-cmd="undo">Undo</button>
+      <button type="button" data-cmd="save">Save</button>
+      <button type="button" data-cmd="run-file">Run</button>
+    </div>
+
+    <div class="resizer resizer-h" id="resizer-bottom" role="separator" aria-orientation="horizontal" aria-label="Resize bottom panel"></div>
+
+    <!-- BOTTOM PANEL -->
+    <section class="bottom-panel is-collapsed" id="bottom-panel" aria-label="Workbench bottom panel">
+      <div class="panel-tabs">
+        <button type="button" class="ptab" data-panel="problems">PROBLEMS <span id="prob-count" class="count-pill"></span></button>
+        <button type="button" class="ptab is-active" data-panel="output">OUTPUT</button>
+        <button type="button" class="ptab" data-panel="debug">DEBUG CONSOLE</button>
+        <button type="button" class="ptab" data-panel="terminal">TERMINAL</button>
+        <button type="button" class="ptab" data-panel="ports">PORTS</button>
+        <div class="panel-actions">
+          <button type="button" class="mini-btn" id="panel-run-btn" title="Run active file">
+            <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#4ec9b0" stroke="none"/></svg>
+          </button>
+          <button type="button" class="mini-btn" id="panel-stop-btn" title="Stop running task" hidden>
+            <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="#f14c4c" stroke="none"/></svg>
+          </button>
+          <button type="button" class="mini-btn" id="panel-clear-btn" title="Clear panel">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+          </button>
+          <button type="button" class="mini-btn" id="panel-close-btn" title="Close Panel" aria-label="Close Bottom Panel">×</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div id="pview-problems" class="pview" hidden></div>
+        <div id="pview-output" class="pview">
+          <div class="output-toolbar">
+            <input id="output-filter" type="search" class="field" placeholder="Filter output..." aria-label="Filter output">
+            <button type="button" class="pill-action is-active" id="out-wrap-btn" title="Toggle output word wrap">Wrap</button>
+            <button type="button" class="pill-action is-active" id="out-autoscroll-btn" title="Toggle auto-scroll">Auto</button>
+            <button type="button" class="pill-action" id="out-copy-btn" title="Copy output">Copy</button>
+            <button type="button" class="pill-action" id="out-export-btn" title="Export output log">Export</button>
+            <button type="button" class="pill-action" id="out-hist-btn" title="Toggle execution history">Hist</button>
+            <button type="button" class="pill-action" id="out-ask-ai-btn" title="Send output/error to AI Ask (no auto-send)">Ask AI</button>
+          </div>
+          <div id="output-history" class="hist-list" hidden></div>
+          <div id="output-jumps" class="jump-bar" hidden></div>
+          <pre id="output-log" class="mono-log"></pre>
+          <div id="sql-results" class="sql-results"></div>
+        </div>
+        <div id="pview-debug" class="pview" hidden>
+          <pre id="debug-log" class="mono-log">Debug Console ready. Run a Python (.py), TypeScript (.ts), SQL (.sql), or JavaScript (.js) file to inspect tracebacks and results.</pre>
+          <form id="debug-form" class="console-form">
+            <span class="prompt-sym">›</span>
+            <input id="debug-input" type="text" autocomplete="off" spellcheck="false" placeholder="Evaluate Python expression (e.g. 2 ** 10) or JS...">
+            <button type="submit" class="pill-action">Eval</button>
+          </form>
+        </div>
+        <div id="pview-terminal" class="pview" hidden>
+          <div class="term-toolbar">
+            <span class="term-cap-badge" title="Virtual command runner using bundled WASM runtimes — native OS PTY shell is not bundled">Workspace Console · virtual</span>
+            <span class="term-cap-off" title="Native bash/npm/pip/apt require an external native shell package">Native PTY: unavailable</span>
+            <div class="term-actions">
+              <button type="button" class="pill-action" id="term-copy-btn" title="Copy console output">Copy</button>
+              <button type="button" class="pill-action" id="term-clear-btn" title="Clear console">Clear</button>
+            </div>
+          </div>
+          <pre id="term-log" class="mono-log"></pre>
+          <form id="term-form" class="console-form">
+            <span class="prompt-sym">workspace$</span>
+            <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="help, ls, mkdir, touch, python file.py, sql file.sql, run, zip, git status...">
+            <button type="submit" class="pill-action">Enter</button>
+          </form>
+        </div>
+        <div id="pview-ports" class="pview" hidden>
+          <p class="muted-small">No forwarded ports. Astra Codex does not open listening server sockets on device; INTERNET permission is reserved strictly for user-initiated HTTPS AI provider requests.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="resizer resizer-v" id="resizer-right" role="separator" aria-orientation="vertical" aria-label="Resize AI Chat panel"></div>
+
+  <!-- RIGHT AI CHAT PANEL (clean Ask/Agent + collapsed Attach context popover, UI-06) -->
+  <aside class="ai-panel is-collapsed" id="ai-panel" aria-label="ASTRA AI">
+    <div class="side-header">
+      <div class="row-gap"><span class="side-title">ASTRA AI</span><span id="ai-header-badge" class="rt-off">OFF</span></div>
+      <div class="side-actions">
+        <button type="button" class="mini-btn" id="ai-new" title="New Chat" aria-label="New Chat">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button type="button" class="mini-btn" id="ai-refresh" title="Clear Draft" aria-label="Clear AI Draft">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6"/></svg>
+        </button>
+        <button type="button" class="mini-btn" id="ai-settings-btn" title="AI Provider Settings" aria-label="AI Provider Settings">
+          <img src="icons/action/settings.svg" alt="" class="ai-gear-icon">
+        </button>
+        <button type="button" class="mini-btn" id="ai-close" title="Close AI Chat" aria-label="Close AI Chat">×</button>
+      </div>
+    </div>
+    <div class="ai-modes" role="tablist" aria-label="AI mode">
+      <button type="button" class="ai-mode-pill is-active" data-ai-mode="ask">Ask</button>
+      <button type="button" class="ai-mode-pill" data-ai-mode="agent">Agent</button>
+    </div>
+    <div class="ai-body" id="ai-body">
+      <div class="ai-status-box">
+        <img src="logo.png" alt="" class="ai-mini-logo">
+        <div>
+          <strong id="ai-card-title">Ready for your question</strong>
+          <p id="ai-mode-desc" class="muted-small">Connect an AI provider in Settings to continue. Offline coding works fully when disconnected.</p>
+        </div>
+      </div>
+      <div id="ai-messages" class="ai-messages"></div>
+    </div>
+    <div class="ai-footer">
+      <div class="ai-ctx-popover" id="ai-ctx-popover" hidden>
+        <div class="pop-head">Attach to this request</div>
+        <div class="ai-attach-grid">
+          <button type="button" class="pill-action ai-pick-action" data-ai-pick="image/*"><img src="icons/action/image.svg" alt="">Photos / images</button>
+          <button type="button" class="pill-action ai-pick-action" data-ai-pick="*/*"><img src="icons/action/file.svg" alt="">Any file</button>
+          <button type="button" class="pill-action ai-pick-action" data-ai-pick="text/*,application/pdf,application/json,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><img src="icons/action/file-text.svg" alt="">Documents</button>
+          <button type="button" class="pill-action ai-pick-action" data-ai-pick="application/zip"><img src="icons/action/archive.svg" alt="">ZIP archive</button>
+        </div>
+        <div class="pop-head">Workspace context (opt-in)</div>
+        <label class="ai-ctx-opt"><input type="checkbox" id="ai-ctx-file"> Active file</label>
+        <label class="ai-ctx-opt"><input type="checkbox" id="ai-ctx-diag"> Problems / diagnostics</label>
+        <label class="ai-ctx-opt"><input type="checkbox" id="ai-ctx-out"> Output log</label>
+        <label class="ai-ctx-opt"><input type="checkbox" id="ai-ctx-tree"> Workspace file tree</label>
+        <small class="muted-small">Nothing leaves device until you approve. Binary uploads depend on provider support.</small>
+      </div>
+      <div id="ai-attach-chips" class="ai-attach-chips" hidden></div>
+      <form id="ai-form" class="ai-composer-card">
+        <textarea id="ai-input" rows="2" placeholder="Ask or request changes..." aria-label="AI Chat input"></textarea>
+        <div class="ai-composer-bar">
+          <button type="button" class="ai-attach-btn" id="ai-attach-btn" aria-expanded="false" aria-controls="ai-ctx-popover">
+            <img class="ai-inline-icon" src="icons/action/plus.svg" alt=""><span>Attach</span>
+            <span id="ai-ctx-count" class="count-pill"></span>
+          </button>
+          <button type="button" class="ai-direct-pick" data-ai-pick="image/*" aria-label="Select photos"><img src="icons/action/image.svg" alt=""></button>
+          <button type="button" class="ai-direct-pick" data-ai-pick="*/*" aria-label="Select any file"><img src="icons/action/file.svg" alt=""></button>
+          <button type="submit" class="ai-send" id="ai-send-btn" aria-label="Send">
+            <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/></svg>
+          </button>
+        </div>
+      </form>
+      <div class="row-between">
+        <div class="ai-conn-state" id="ai-conn-state">Offline · no context shared</div>
+        <button type="button" class="crumb-btn" id="ai-footer-setup">Setup</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div id="file-context-menu" class="file-context-menu" role="menu" hidden></div>
+<!-- DRAWER BACKDROP (portrait mobile) -->
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+<!-- STATUS BAR -->
+<footer class="statusbar" role="status">
+  <div class="status-left">
+    <button type="button" class="status-item" id="st-branch" title="Source Control">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 8.2v7.6M8.2 18H12a6 6 0 0 0 6-6v-1.8"/></svg>
+      <span>main</span>
+    </button>
+    <button type="button" class="status-item" id="st-errors" title="Open Problems">0E · 0W</button>
+    <span class="status-item status-msg" id="st-msg">Ready · Offline</span>
+  </div>
+  <div class="status-right">
+    <button type="button" class="status-item" id="st-pos" title="Go to Line">Ln 1, Col 1</button>
+    <button type="button" class="status-item" id="st-indent" title="Toggle Tab Size">Spaces: 4</button>
+    <button type="button" class="status-item" id="st-lang" title="Language mode">Plain text</button>
+    <button type="button" class="status-item" id="st-wrap" title="Toggle word wrap">Wrap on</button>
+    <span class="status-item">UTF-8</span>
+    <span class="status-item" id="st-runtime" title="Runtime Status">Offline Ready</span>
+  </div>
+</footer>
+
+<!-- DIALOGS -->
+<dialog id="dlg-palette" class="modal" aria-label="Command Palette">
+  <div class="modal-head"><strong>Command Palette</strong><button type="button" class="mini-btn" data-close-dialog="dlg-palette">×</button></div>
+  <input id="palette-input" type="search" class="field" placeholder="Type a command or file name...">
+  <div id="palette-list" class="modal-list"></div>
+</dialog>
+
+<dialog id="dlg-preview" class="modal modal-wide" aria-label="Live Preview">
+  <div class="modal-head">
+    <div><strong>Live Preview</strong><small id="preview-meta" class="muted-small">Active file</small></div>
+    <div class="row-gap preview-controls">
+      <select id="preview-viewport" class="split-select" aria-label="Preview viewport size">
+        <option value="full">Desktop</option>
+        <option value="768px">Tablet (768px)</option>
+        <option value="390px">Phone (390px)</option>
+      </select>
+      <label class="check-label"><input type="checkbox" id="preview-autorefresh" checked> Auto</label>
+      <label class="check-label"><input type="checkbox" id="preview-allow-js"> JS</label>
+      <button type="button" class="mini-btn" data-close-dialog="dlg-preview">×</button>
+    </div>
+  </div>
+  <div id="preview-content" class="preview-content"></div>
+</dialog>
+
+<dialog id="dlg-toolkit" class="modal modal-wide" aria-label="Offline Toolkit">
+  <div class="modal-head"><div><strong>Offline Toolkit</strong><small class="muted-small">26 local text, JSON, encode &amp; inspect utilities</small></div><button type="button" class="mini-btn" data-close-dialog="dlg-toolkit">×</button></div>
+  <div class="modal-body">
+    <input id="tk-search" type="search" class="field" placeholder="Filter utilities...">
+    <div id="tk-grid" class="tk-grid"></div>
+    <div class="tk-result">
+      <strong id="tk-title">Choose a utility to preview</strong>
+      <pre id="tk-out" class="mono-log"></pre>
+      <button type="button" class="btn-blue" id="tk-apply" hidden>Apply to Active File</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-lab" class="modal modal-wide" aria-label="Workspace Lab">
+  <div class="modal-head"><div><strong>Workspace Lab</strong><small class="muted-small">Snippets, Bookmarks, Checkpoints, Search, Compare, Scratchpad &amp; ZIP</small></div><button type="button" class="mini-btn" data-close-dialog="dlg-lab">×</button></div>
+  <div class="modal-body" id="lab-body"></div>
+</dialog>
+
+<dialog id="dlg-icons" class="modal modal-wide" aria-label="Design Icon Catalog">
+  <div class="modal-head"><div><strong>Design Icon Catalog</strong><small id="icon-count" class="muted-small">120 bundled SVG icons</small></div><button type="button" class="mini-btn" data-close-dialog="dlg-icons">×</button></div>
+  <div class="modal-body">
+    <input id="icon-query" type="search" class="field" placeholder="Filter 120 icons...">
+    <div id="icon-grid" class="icon-grid"></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-info" class="modal" aria-label="Astra Codex Information">
+  <div class="modal-head">
+    <div class="row-gap"><img src="logo.png" alt="Astra Codex" class="acct-logo"><div><strong id="dlg-info-title">Astra Codex</strong><small class="muted-small">Offline-First Android Code Editor</small></div></div>
+    <button type="button" class="mini-btn" data-close-dialog="dlg-info">×</button>
+  </div>
+  <div id="dlg-info-body" class="modal-body"></div>
+</dialog>
+
+<dialog id="dlg-ai-consent" class="modal" aria-label="Confirm Data Transmission">
+  <div class="modal-head">
+    <strong>Confirm AI Data Transmission</strong>
+    <button type="button" class="mini-btn" data-close-dialog="dlg-ai-consent">×</button>
+  </div>
+  <div class="modal-body">
+    <p class="muted-small">You are about to send the following content over HTTPS to your configured external AI provider:</p>
+    <div id="ai-consent-summary" class="consent-box"></div>
+    <label class="check-label"><input type="checkbox" id="ai-consent-session"> Remember approval for this host for this session</label>
+    <div class="row-gap">
+      <button type="button" class="pill-action full" id="ai-consent-cancel">Cancel</button>
+      <button type="button" class="btn-blue full" id="ai-consent-send">Send to Provider</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-shortcuts" class="modal" aria-label="Keyboard Shortcuts">
+  <div class="modal-head">
+    <strong>Keyboard Shortcuts Reference</strong>
+    <button type="button" class="mini-btn" data-close-dialog="dlg-shortcuts">×</button>
+  </div>
+  <div class="modal-body">
+    <table class="shortcuts-table">
+      <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl+K</kbd></td><td>Command Palette &amp; Quick Open</td></tr>
+        <tr><td><kbd>Ctrl+Enter</kbd></td><td>Run Active File</td></tr>
+        <tr><td><kbd>Ctrl+S</kbd></td><td>Save / Save As</td></tr>
+        <tr><td><kbd>Ctrl+N</kbd> / <kbd>Ctrl+O</kbd></td><td>New File / Open File</td></tr>
+        <tr><td><kbd>Ctrl+F</kbd> / <kbd>Ctrl+H</kbd></td><td>Find / Replace</td></tr>
+        <tr><td><kbd>Ctrl+/</kbd></td><td>Toggle Line Comment</td></tr>
+        <tr><td><kbd>Alt+Shift+F</kbd></td><td>Format Document</td></tr>
+        <tr><td><kbd>Alt+Shift+D</kbd></td><td>Duplicate Line</td></tr>
+        <tr><td><kbd>Alt+↑</kbd> / <kbd>Alt+↓</kbd></td><td>Move Line Up / Down</td></tr>
+        <tr><td><kbd>Ctrl+Shift+K</kbd></td><td>Delete Line</td></tr>
+        <tr><td><kbd>Ctrl+G</kbd> / <kbd>F12</kbd></td><td>Go to Line / Go to Definition</td></tr>
+        <tr><td><kbd>Ctrl+Space</kbd></td><td>Trigger Code Suggestions</td></tr>
+        <tr><td><kbd>Ctrl+B</kbd> / <kbd>Ctrl+J</kbd> / <kbd>Ctrl+\</kbd></td><td>Toggle Sidebar / Panel / Split</td></tr>
+      </tbody>
+    </table>
+  </div>
+</dialog>
+
+<dialog id="dlg-studio" class="modal studio-modal" aria-label="Astra Studio">
+  <div class="modal-head">
+    <div class="row-gap"><img src="logo.png" alt="Astra Codex" class="acct-logo"><div><strong>Astra Studio</strong><small class="muted-small">12 Exclusive Offline Student &amp; Developer Tools</small></div></div>
+    <button type="button" class="mini-btn" data-close-dialog="dlg-studio">×</button>
+  </div>
+  <div id="studio-tabs" class="studio-tabs" role="tablist" aria-label="Astra Studio Tools"></div>
+  <div id="studio-body" class="modal-body studio-body"></div>
+</dialog>
+
+<dialog id="dlg-ext-detail" class="modal" aria-label="Extension Details">
+  <div class="modal-head">
+    <strong id="ext-detail-title">Extension Details</strong>
+    <button type="button" class="mini-btn" data-close-dialog="dlg-ext-detail">×</button>
+  </div>
+  <div id="ext-detail-body" class="modal-body"></div>
+</dialog>
+
+<dialog id="dlg-fold" class="modal" aria-label="Code Folding Regions">
+  <div class="modal-head">
+    <strong>Code Folding Regions</strong>
+    <button type="button" class="mini-btn" data-close-dialog="dlg-fold">×</button>
+  </div>
+  <div id="fold-body" class="modal-body studio-body"></div>
+</dialog>
+
+<!-- ANCHORED RAIL POPOVERS (Account & Manage — matches 02 & 03 previews) -->
+<div class="rail-popover" id="pop-account" role="menu" aria-label="Account" hidden>
+  <div class="pop-head">Offline Profile</div>
+  <button type="button" class="pop-item" role="menuitem" data-pop="acct-google">
+    <img src="icons/action/log-in.svg" alt="" class="pop-icon"><span>Sign in with Google</span>
+  </button>
+  <button type="button" class="pop-item" role="menuitem" data-pop="acct-profile">
+    <img src="icons/action/circle-user.svg" alt="" class="pop-icon"><span>Manage Profiles</span>
+  </button>
+  <button type="button" class="pop-item" role="menuitem" data-pop="acct-sync">
+    <img src="icons/action/refresh-cw.svg" alt="" class="pop-icon"><span>Settings Sync</span>
+  </button>
+  <button type="button" class="pop-item" role="menuitem" data-pop="acct-help">
+    <img src="icons/action/info.svg" alt="" class="pop-icon"><span>Account Help</span>
+  </button>
+</div>
+
+<div class="rail-popover" id="pop-manage" role="menu" aria-label="Manage Astra Codex" hidden>
+  <div class="pop-head">Manage Astra Codex</div>
+  <button type="button" class="pop-item" role="menuitem" data-pop="mgr-palette">
+    <img src="icons/action/command.svg" alt="" class="pop-icon"><span>Command Palette</span>
+  </button>
+  <button type="button" class="pop-item" role="menuitem" data-pop="mgr-settings">
+    <img src="icons/action/settings.svg" alt="" class="pop-icon"><span>Settings</span>
+  </button>
+  <button type="button" class="pop-item" role="menuitem" data-pop="mgr-notifications">
+    <img src="icons/action/info.svg" alt="" class="pop-icon"><span>Notifications</span>
+  </button>
+  <button type="button" class="pop-item" role="menuitem" data-pop="mgr-shortcuts">
+    <img src="icons/action/keyboard.svg" alt="" class="pop-icon"><span>Keyboard Shortcuts</span>
+  </button>
+  <button type="button" class="pop-item" role="menuitem" data-pop="mgr-theme">
+    <img src="icons/action/palette.svg" alt="" class="pop-icon"><span>Color Theme</span>
+  </button>
+  <button type="button" class="pop-item" role="menuitem" data-pop="mgr-ai">
+    <img src="icons/action/blocks.svg" alt="" class="pop-icon"><span>AI Providers</span>
+  </button>
+  <button type="button" class="pop-item" role="menuitem" data-pop="mgr-studio">
+    <img src="icons/action/package.svg" alt="" class="pop-icon"><span>Astra Studio</span>
+  </button>
+  <button type="button" class="pop-item" role="menuitem" data-pop="mgr-about-me">
+    <img src="icons/action/circle-user.svg" alt="" class="pop-icon"><span>About Me</span>
+  </button>
+  <button type="button" class="pop-item" role="menuitem" data-pop="mgr-about">
+    <img src="icons/action/shield-check.svg" alt="" class="pop-icon"><span>About Astra Codex</span>
+  </button>
+</div>
+
+<!-- BRANDED ASTRA CONFIRM / INPUT DIALOGS (replaces all WebView prompt()/confirm() origin popups, UI-03) -->
+<dialog id="dlg-confirm" class="modal modal-compact" aria-label="Confirm Action">
+  <div class="modal-head">
+    <strong id="dlg-confirm-title">Confirm</strong>
+    <button type="button" class="mini-btn" id="dlg-confirm-x" aria-label="Close">×</button>
+  </div>
+  <div class="modal-body">
+    <p id="dlg-confirm-msg" class="dialog-msg"></p>
+    <div class="row-gap dialog-actions">
+      <button type="button" class="pill-action" id="dlg-confirm-cancel">Cancel</button>
+      <button type="button" class="btn-blue" id="dlg-confirm-ok">Confirm</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-input" class="modal modal-compact" aria-label="Input">
+  <div class="modal-head">
+    <strong id="dlg-input-title">Enter Value</strong>
+    <button type="button" class="mini-btn" id="dlg-input-x" aria-label="Close">×</button>
+  </div>
+  <form id="dlg-input-form" class="modal-body">
+    <label id="dlg-input-label" class="field-label" for="dlg-input-field">Value</label>
+    <div id="dlg-input-preview" class="input-preview" hidden></div>
+    <input id="dlg-input-field" type="text" class="field" autocomplete="off" spellcheck="false">
+    <textarea id="dlg-input-area" class="field" rows="4" hidden></textarea>
+    <p id="dlg-input-err" class="dialog-err" hidden></p>
+    <div class="row-gap dialog-actions">
+      <button type="button" class="pill-action" id="dlg-input-cancel">Cancel</button>
+      <button type="submit" class="btn-blue" id="dlg-input-ok">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-notif-history" class="modal" aria-label="Notification History">
+  <div class="modal-head">
+    <strong>Notification History</strong>
+    <div class="row-gap">
+      <button type="button" class="pill-action" id="notif-hist-clear">Clear</button>
+      <button type="button" class="mini-btn" data-close-dialog="dlg-notif-history">×</button>
+    </div>
+  </div>
+  <div class="modal-body">
+    <div class="row-gap">
+      <select id="notif-hist-filter" class="field" aria-label="Filter notifications">
+        <option value="all">All categories</option>
+        <option value="workspace">Workspace</option>
+        <option value="runtime">Runtime &amp; Builds</option>
+        <option value="extensions">Extensions</option>
+        <option value="ai">AI Tasks</option>
+        <option value="study">Study Timer</option>
+      </select>
+    </div>
+    <div id="notif-hist-list" class="list-stack"></div>
+  </div>
+</dialog>
+
+<!-- IN-APP TOAST HOST (UI-10) -->
+<div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="false"></div>
+
+<input type="file" id="fallback-file-picker" hidden>
+<dialog id="dlg-roadmap" class="modal" aria-label="Extension Roadmap (350 Planned)">
+  <div class="modal-head">
+    <strong>Extension Roadmap (151–500 · Planned Specs)</strong>
+    <button type="button" class="mini-btn" data-close-dialog="dlg-roadmap">×</button>
+  </div>
+  <div class="modal-body">
+    <p class="muted-small">These 350 specifications are NOT implemented or installed yet. Only modules 001–150 are bundled as opt-in local extensions.</p>
+    <div class="row-gap"><button type="button" class="pill-action is-active" id="rm-tab-dev">36 Curated Dev</button><button type="button" class="pill-action" id="rm-tab-all">All 273 Planned</button></div>
+    <input id="roadmap-search" type="search" class="field" placeholder="Filter planned extensions..." aria-label="Filter planned extensions">
+    <div id="roadmap-list" class="list-stack"></div>
+  </div>
+</dialog>
+
+<input type="file" id="fallback-zip-picker" accept=".zip,application/zip" hidden>
+<input type="file" id="ai-file-picker" multiple hidden>
+</body>
+</html>

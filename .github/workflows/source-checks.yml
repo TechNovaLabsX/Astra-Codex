@@ -1,0 +1,26 @@
+name: RC5 source checks
+on:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/source-checks.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - '.github/workflows/source-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  node-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test source and bundled runtime fixtures
+        run: node --test *.test.mjs
