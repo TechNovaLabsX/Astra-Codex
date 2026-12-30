@@ -7,7 +7,7 @@ Astra Codex is an early-stage Android-first coding environment focused on making
 - Read the [project README](README.md) and [editor documentation](editor/README.md) before proposing a change.
 - Check existing issues to avoid duplicates.
 - Report reproducible bugs or suggest a focused feature. Please do not post passwords, API keys, private files, or personal data.
-- For code contributions, wait for the repository's licensing arrangements to be clarified. Public visibility by itself does not grant a license to reuse or redistribute code.
+- Submit focused code changes under the project's MIT license; preserve all third-party license notices and use only code or assets you have permission to contribute.
 
 ## Testing a change
 
