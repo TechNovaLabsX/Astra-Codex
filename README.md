@@ -4,6 +4,12 @@
 
 Astra Codex is the public project name for the editor previously previewed as Nova Codex. It uses a desktop-style landscape workspace, local Git and an offline developer toolkit. It is not a fork or official edition of Visual Studio Code.
 
+## Project purpose and reach
+
+Astra Codex is being developed to help students and independent developers practice programming on Android devices, including learners who do not have regular access to a desktop or laptop. The project is designed around offline-first editing, local development workflows, and a compact mobile workspace.
+
+This is an early-stage public project. Adoption, download counts, external contributions, and dependency usage have not yet been independently established. Current development focuses on reliability, accessibility, Android testing, and clear documentation.
+
 ## Status
 
 - Verified in browser: file editing and Save As, tabs, local Git, Toolkit and Workspace Lab.
@@ -18,3 +24,11 @@ Astra Codex is the public project name for the editor previously previewed as No
 - [Release notes and future APK downloads](https://github.com/TechNovaLabsX/Astra-Codex/releases)
 
 The design gallery contains icons, not 120 implemented app features. Remote GitHub, AI Assistant, and an OS terminal are not connected in the editor preview.
+
+## Contributing and feedback
+
+- [Contribution guide](CONTRIBUTING.md) — bug reports, testing and contribution guidance.
+- [Report an issue](https://github.com/TechNovaLabsX/Astra-Codex/issues) — share reproducible feedback and feature requests.
+- [Security reporting](SECURITY.md) — responsible reporting and privacy guidance.
+
+The repository's licensing arrangements have not yet been finalized. Public source visibility is not a grant of a redistribution license.
